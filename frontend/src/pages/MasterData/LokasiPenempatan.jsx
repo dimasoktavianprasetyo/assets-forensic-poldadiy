@@ -6,7 +6,14 @@ const fields = {
   nama_ruangan: { type: 'string', label: 'Nama Ruangan', required: true },
   gedung: { type: 'string', label: 'Gedung', required: true },
   lantai: { type: 'string', label: 'Lantai' },
-  penanggung_jawab: { type: 'string', label: 'Penanggung Jawab DIR' },
+  penanggung_jawab: {
+    type: 'comboAsync',
+    label: 'Penanggung Jawab DIR',
+    entity: 'personel',
+    displayLabels: ['nama_lengkap', 'satker'],
+    outputValue: 'nama_lengkap',
+    placeholder: 'Cari personel atau ketik manual...',
+  },
 };
 
 export default function LokasiPenempatanPage() {

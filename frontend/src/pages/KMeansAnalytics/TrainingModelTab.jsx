@@ -454,24 +454,26 @@ export default function TrainingModelTab({ modelMeta }) {
         <div style={{ width: '100%', overflowX: 'auto' }}>
           <style>{`
             @keyframes neuralPulse {
-              0% { transform: scale(1); opacity: 0.6; }
-              70% { transform: scale(1.48); opacity: 0; }
-              100% { transform: scale(1.48); opacity: 0; }
+              0% { transform: scale(1) translateZ(0); opacity: 0.65; }
+              75% { transform: scale(1.48) translateZ(0); opacity: 0; }
+              100% { transform: scale(1.48) translateZ(0); opacity: 0; }
             }
             @keyframes neuralFloat {
-              0%, 100% { transform: translateY(0px); }
-              50% { transform: translateY(-4px); }
+              0%, 100% { transform: translate3d(0, 0, 0); }
+              50% { transform: translate3d(0, -3.5px, 0); }
             }
             .neural-hub-ring {
               transform-box: fill-box;
               transform-origin: center;
-              animation: neuralPulse 2.6s ease-out infinite;
+              will-change: transform, opacity;
+              animation: neuralPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
             }
             .neural-node {
-              animation: neuralFloat 3.4s ease-in-out infinite;
+              will-change: transform;
+              animation: neuralFloat 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
             }
           `}</style>
-          <svg viewBox="0 0 900 365" style={{ width: '100%', maxHeight: 360, display: 'block' }}>
+          <svg viewBox="0 0 980 370" style={{ width: '100%', maxHeight: 365, display: 'block' }}>
             <defs>
               <filter id="neuralGlow" x="-30%" y="-30%" width="160%" height="160%">
                 <feGaussianBlur stdDeviation="2.5" result="blur" />
@@ -484,9 +486,9 @@ export default function TrainingModelTab({ modelMeta }) {
 
             {/* Cross-cluster bridge synapses with traveling signals */}
             {[
-              { id: 'bridge-1', d: 'M 220 180 Q 340 125 450 135', color: '#f59e0b', dur: '3.2s' },
-              { id: 'bridge-2', d: 'M 450 135 Q 570 125 680 185', color: '#ef4444', dur: '2.9s' },
-              { id: 'bridge-3', d: 'M 220 180 Q 450 265 680 185', color: '#64748b', dur: '4.5s', dashed: true },
+              { id: 'bridge-1', d: 'M 200 185 Q 345 122 490 140', color: '#f59e0b', dur: '3.2s' },
+              { id: 'bridge-2', d: 'M 490 140 Q 635 122 780 185', color: '#ef4444', dur: '2.9s' },
+              { id: 'bridge-3', d: 'M 200 185 Q 490 275 780 185', color: '#64748b', dur: '4.5s', dashed: true },
             ].map((b) => (
               <g key={b.id}>
                 <path
@@ -497,143 +499,125 @@ export default function TrainingModelTab({ modelMeta }) {
                   strokeDasharray={b.dashed ? '4 4' : undefined}
                   strokeOpacity="0.45"
                 />
-                <circle r="3.2" fill={b.color} filter="url(#neuralGlow)">
+                <circle r="3.2" fill={b.color}>
                   <animateMotion dur={b.dur} repeatCount="indefinite" path={b.d} />
                 </circle>
               </g>
             ))}
 
-            {/* Green Cluster (Normal) Synapses */}
+            {/* Cluster Synapses & Member Nodes */}
             {[
-              [110, 105],
-              [160, 75],
-              [275, 85],
-              [100, 210],
-              [155, 275],
-              [270, 265],
-            ].map(([nx, ny], idx) => {
-              const p = `M 220 180 Q ${(220 + nx) / 2} ${(180 + ny) / 2 - 14} ${nx} ${ny}`;
-              return (
-                <g key={`g-link-${idx}`}>
-                  <path d={p} fill="none" stroke="#16a34a" strokeWidth="1.5" strokeOpacity="0.42" />
-                  <circle r="2.6" fill="#22c55e" filter="url(#neuralGlow)">
-                    <animateMotion dur={`${2.2 + idx * 0.35}s`} begin={`${idx * 0.3}s`} repeatCount="indefinite" path={p} />
-                  </circle>
-                </g>
-              );
-            })}
-
-            {/* Yellow/Amber Cluster (Waspada) Synapses */}
-            {[
-              [370, 62],
-              [450, 52],
-              [535, 65],
-              [360, 225],
-              [540, 225],
-            ].map(([nx, ny], idx) => {
-              const p = `M 450 135 Q ${(450 + nx) / 2} ${(135 + ny) / 2 - 10} ${nx} ${ny}`;
-              return (
-                <g key={`y-link-${idx}`}>
-                  <path d={p} fill="none" stroke="#d97706" strokeWidth="1.5" strokeOpacity="0.45" />
-                  <circle r="2.6" fill="#fbbf24" filter="url(#neuralGlow)">
-                    <animateMotion dur={`${2.0 + idx * 0.35}s`} begin={`${idx * 0.25}s`} repeatCount="indefinite" path={p} />
-                  </circle>
-                </g>
-              );
-            })}
-
-            {/* Red Cluster (Anomali / Fraud) Synapses */}
-            {[
-              [630, 88],
-              [745, 80],
-              [800, 150],
-              [790, 250],
-              [720, 290],
-              [620, 268],
-            ].map(([nx, ny], idx) => {
-              const p = `M 680 185 Q ${(680 + nx) / 2} ${(185 + ny) / 2 - 12} ${nx} ${ny}`;
-              return (
-                <g key={`r-link-${idx}`}>
-                  <path d={p} fill="none" stroke="#dc2626" strokeWidth="1.6" strokeOpacity="0.48" />
-                  <circle r="2.8" fill="#f87171" filter="url(#neuralGlow)">
-                    <animateMotion dur={`${1.8 + idx * 0.3}s`} begin={`${idx * 0.2}s`} repeatCount="indefinite" path={p} />
-                  </circle>
-                </g>
-              );
-            })}
-
-            {/* Green Member Nodes */}
-            {[
-              { x: 110, y: 105, r: 9, lbl: 'N1: Jarang Servis (0-1x)' },
-              { x: 160, y: 75, r: 8, lbl: 'Biaya < 15% Nilai Buku' },
-              { x: 275, y: 85, r: 8, lbl: 'N2: Pemakaian Rutin' },
-              { x: 100, y: 210, r: 9, lbl: 'Pinjam Singkat (3-24 hr)' },
-              { x: 155, y: 275, r: 8, lbl: 'N3: Kondisi Baik (B)' },
-              { x: 270, y: 265, r: 7, lbl: 'Risiko 5% - 25%' },
-            ].map((n, idx) => (
-              <g key={`g-node-${idx}`} className="neural-node" style={{ animationDelay: `${idx * 0.35}s` }}>
-                <circle cx={n.x} cy={n.y} r={n.r} fill="#22c55e" stroke="#ffffff" strokeWidth="1.5" />
-                <text x={n.x} y={n.y + n.r + 13} textAnchor="middle" fill="#166534" fontSize="11" fontWeight="600">
-                  {n.lbl}
-                </text>
-              </g>
-            ))}
-
-            {/* Yellow Member Nodes */}
-            {[
-              { x: 370, y: 62, r: 8, lbl: 'W1: Servis 2-4x' },
-              { x: 450, y: 52, r: 9, lbl: 'Rasio Biaya 20-50%' },
-              { x: 535, y: 65, r: 8, lbl: 'W2: Durasi 30-72 hr' },
-              { x: 360, y: 225, r: 7, lbl: 'Perlu Pemantauan' },
-              { x: 540, y: 225, r: 7, lbl: 'Risiko 40% - 60%' },
-            ].map((n, idx) => (
-              <g key={`y-node-${idx}`} className="neural-node" style={{ animationDelay: `${idx * 0.4}s` }}>
-                <circle cx={n.x} cy={n.y} r={n.r} fill="#f59e0b" stroke="#ffffff" strokeWidth="1.5" />
-                <text x={n.x} y={n.y - n.r - 6} textAnchor="middle" fill="#92400e" fontSize="11" fontWeight="600">
-                  {n.lbl}
-                </text>
-              </g>
-            ))}
-
-            {/* Red Member Nodes */}
-            {[
-              { x: 630, y: 88, r: 9, lbl: 'F1: Biaya > 1.8x Nilai Buku' },
-              { x: 745, y: 80, r: 9, lbl: 'F2: Servis Berulang 5-8x' },
-              { x: 800, y: 150, r: 8, lbl: 'Pinjam > 60 Hari' },
-              { x: 790, y: 250, r: 9, lbl: 'F3: Anomali Ganda' },
-              { x: 720, y: 290, r: 8, lbl: 'Wajib Audit Investigasi' },
-              { x: 620, y: 268, r: 8, lbl: 'Risiko 75% - 99%' },
-            ].map((n, idx) => (
-              <g key={`r-node-${idx}`} className="neural-node" style={{ animationDelay: `${idx * 0.3}s` }}>
-                <circle cx={n.x} cy={n.y} r={n.r} fill="#ef4444" stroke="#ffffff" strokeWidth="1.5" />
-                <text x={n.x} y={n.y + n.r + 13} textAnchor="middle" fill="#991b1b" fontSize="11" fontWeight="600">
-                  {n.lbl}
-                </text>
+              {
+                key: 'g',
+                hub: [200, 185],
+                curve: -14,
+                linkColor: '#16a34a',
+                linkOpacity: 0.42,
+                pulseColor: '#22c55e',
+                pulseDur: 2.2,
+                pulseBegin: 0.3,
+                nodeFill: '#22c55e',
+                textFill: '#166534',
+                nodes: [
+                  { x: 83, y: 112, r: 8, lbl: 'N1: Jarang Servis (0-1x)', lx: 87, ly: 96 },
+                  { x: 160, y: 66, r: 8, lbl: 'Biaya < 15% Nilai Buku', lx: 160, ly: 50 },
+                  { x: 267, y: 82, r: 8, lbl: 'N2: Pemakaian Rutin', lx: 267, ly: 66 },
+                  { x: 79, y: 208, r: 8, lbl: 'Pinjam Singkat (3-24 hr)', lx: 85, ly: 230 },
+                  { x: 141, y: 278, r: 8, lbl: 'N3: Kondisi Baik (B)', lx: 141, ly: 300 },
+                  { x: 263, y: 270, r: 7, lbl: 'Risiko 5% - 25%', lx: 263, ly: 292 },
+                ],
+              },
+              {
+                key: 'y',
+                hub: [490, 140],
+                curve: -10,
+                linkColor: '#d97706',
+                linkOpacity: 0.45,
+                pulseColor: '#fbbf24',
+                pulseDur: 2.0,
+                pulseBegin: 0.25,
+                nodeFill: '#f59e0b',
+                textFill: '#92400e',
+                nodes: [
+                  { x: 392, y: 62, r: 8, lbl: 'W1: Servis 2-4x', lx: 384, ly: 44 },
+                  { x: 490, y: 44, r: 8, lbl: 'Rasio Biaya 20-50%', lx: 490, ly: 26 },
+                  { x: 588, y: 62, r: 8, lbl: 'W2: Durasi 30-72 hr', lx: 596, ly: 44 },
+                  { x: 412, y: 242, r: 7, lbl: 'Perlu Pemantauan', lx: 412, ly: 264 },
+                  { x: 568, y: 242, r: 7, lbl: 'Risiko 40% - 60%', lx: 568, ly: 264 },
+                ],
+              },
+              {
+                key: 'r',
+                hub: [780, 185],
+                curve: -12,
+                linkColor: '#dc2626',
+                linkOpacity: 0.48,
+                pulseColor: '#f87171',
+                pulseDur: 1.8,
+                pulseBegin: 0.2,
+                nodeFill: '#ef4444',
+                textFill: '#991b1b',
+                nodes: [
+                  { x: 713, y: 82, r: 8, lbl: 'F1: Biaya > 1.8x Nilai Buku', lx: 705, ly: 64 },
+                  { x: 853, y: 74, r: 8, lbl: 'F2: Servis Berulang 5-8x', lx: 861, ly: 56 },
+                  { x: 905, y: 156, r: 8, lbl: 'Pinjam > 60 Hari', lx: 901, ly: 178 },
+                  { x: 889, y: 250, r: 8, lbl: 'F3: Anomali Ganda', lx: 889, ly: 272 },
+                  { x: 805, y: 296, r: 8, lbl: 'Wajib Audit Investigasi', lx: 805, ly: 318 },
+                  { x: 697, y: 274, r: 8, lbl: 'Risiko 75% - 99%', lx: 697, ly: 296 },
+                ],
+              },
+            ].map((grp) => (
+              <g key={`cluster-${grp.key}`}>
+                {grp.nodes.map((n, idx) => {
+                  const [hx, hy] = grp.hub;
+                  const p = `M ${hx} ${hy} Q ${(hx + n.x) / 2} ${(hy + n.y) / 2 + grp.curve} ${n.x} ${n.y}`;
+                  return (
+                    <g key={`${grp.key}-link-${idx}`}>
+                      <path d={p} fill="none" stroke={grp.linkColor} strokeWidth="1.5" strokeOpacity={grp.linkOpacity} />
+                      <circle r="2.6" fill={grp.pulseColor}>
+                        <animateMotion
+                          dur={`${grp.pulseDur + idx * 0.3}s`}
+                          begin={`${idx * grp.pulseBegin}s`}
+                          repeatCount="indefinite"
+                          path={p}
+                        />
+                      </circle>
+                    </g>
+                  );
+                })}
+                {grp.nodes.map((n, idx) => (
+                  <g key={`${grp.key}-node-${idx}`} className="neural-node" style={{ animationDelay: `${idx * 0.35}s` }}>
+                    <circle cx={n.x} cy={n.y} r={n.r} fill={grp.nodeFill} stroke="#ffffff" strokeWidth="1.5" />
+                    <text x={n.lx} y={n.ly} textAnchor="middle" fill={grp.textFill} fontSize="11" fontWeight="600">
+                      {n.lbl}
+                    </text>
+                  </g>
+                ))}
               </g>
             ))}
 
             {/* 3 Centroid Hub Nodes with Neural Pulse Rings */}
             <g>
-              <circle cx={220} cy={180} r={28} fill="none" stroke="#22c55e" strokeWidth="2" className="neural-hub-ring" />
-              <circle cx={220} cy={180} r={28} fill="#16a34a" stroke="#ffffff" strokeWidth="2.5" filter="url(#neuralGlow)" />
-              <text x={220} y={184} textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Normal</text>
-              <text x={220} y={224} textAnchor="middle" fill="#14532d" fontSize="11.5" fontWeight="700">
+              <circle cx={200} cy={185} r={28} fill="none" stroke="#22c55e" strokeWidth="2" className="neural-hub-ring" />
+              <circle cx={200} cy={185} r={28} fill="#16a34a" stroke="#ffffff" strokeWidth="2.5" filter="url(#neuralGlow)" />
+              <text x={200} y={189} textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Normal</text>
+              <text x={200} y={229} textAnchor="middle" fill="#14532d" fontSize="11.5" fontWeight="700">
                 {(analytics.class_counts?.Normal || 6400).toLocaleString('id-ID')} Data
               </text>
             </g>
             <g>
-              <circle cx={450} cy={135} r={29} fill="none" stroke="#f59e0b" strokeWidth="2" className="neural-hub-ring" style={{ animationDelay: '0.8s' }} />
-              <circle cx={450} cy={135} r={29} fill="#d97706" stroke="#ffffff" strokeWidth="2.5" filter="url(#neuralGlow)" />
-              <text x={450} y={139} textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="700">Waspada</text>
-              <text x={450} y={180} textAnchor="middle" fill="#78350f" fontSize="11.5" fontWeight="700">
+              <circle cx={490} cy={140} r={29} fill="none" stroke="#f59e0b" strokeWidth="2" className="neural-hub-ring" style={{ animationDelay: '0.8s' }} />
+              <circle cx={490} cy={140} r={29} fill="#d97706" stroke="#ffffff" strokeWidth="2.5" filter="url(#neuralGlow)" />
+              <text x={490} y={144} textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="700">Waspada</text>
+              <text x={490} y={185} textAnchor="middle" fill="#78350f" fontSize="11.5" fontWeight="700">
                 {(analytics.class_counts?.Waspada || 2200).toLocaleString('id-ID')} Data
               </text>
             </g>
             <g>
-              <circle cx={680} cy={185} r={28} fill="none" stroke="#ef4444" strokeWidth="2" className="neural-hub-ring" style={{ animationDelay: '1.5s' }} />
-              <circle cx={680} cy={185} r={28} fill="#dc2626" stroke="#ffffff" strokeWidth="2.5" filter="url(#neuralGlow)" />
-              <text x={680} y={189} textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Anomali</text>
-              <text x={680} y={229} textAnchor="middle" fill="#7f1d1d" fontSize="11.5" fontWeight="700">
+              <circle cx={780} cy={185} r={28} fill="none" stroke="#ef4444" strokeWidth="2" className="neural-hub-ring" style={{ animationDelay: '1.5s' }} />
+              <circle cx={780} cy={185} r={28} fill="#dc2626" stroke="#ffffff" strokeWidth="2.5" filter="url(#neuralGlow)" />
+              <text x={780} y={189} textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Anomali</text>
+              <text x={780} y={229} textAnchor="middle" fill="#7f1d1d" fontSize="11.5" fontWeight="700">
                 {(analytics.class_counts?.['Anomali / Indikasi Fraud'] || 1400).toLocaleString('id-ID')} Data
               </text>
             </g>

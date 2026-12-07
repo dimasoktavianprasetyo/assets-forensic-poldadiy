@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
-import { DatePicker, Input, Form, Select, InputNumber, Switch, Tag } from 'antd';
+import { AutoComplete, DatePicker, Input, Form, Select, InputNumber, Switch, Tag } from 'antd';
+import { request } from '@/request';
 
 import { CloseOutlined, CheckOutlined } from '@ant-design/icons';
 import useLanguage from '@/locale/useLanguage';
@@ -10,6 +11,44 @@ import SelectAsync from '@/components/SelectAsync';
 import { generate as uniqueId } from 'shortid';
 
 import { countryList } from '@/utils/countryList';
+
+function ComboAsync({ entity, displayLabels = [], outputValue = '_id', placeholder, value, onChange }) {
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+    let active = true;
+    request
+      .listAll({ entity })
+      .then((res) => {
+        if (active && res?.success && Array.isArray(res?.result)) {
+          setItems(res.result);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [entity]);
+
+  const options = items.map((item) => {
+    const val = item?.[outputValue] ?? '';
+    const lbl = displayLabels.map((k) => item?.[k]).filter(Boolean).join(' - ') || val;
+    return { value: String(val), label: lbl };
+  });
+
+  return (
+    <AutoComplete
+      value={value}
+      onChange={onChange}
+      options={options}
+      placeholder={placeholder}
+      allowClear
+      filterOption={(input, opt) =>
+        String(opt?.label || '').toLowerCase().includes(String(input || '').toLowerCase()) ||
+        String(opt?.value || '').toLowerCase().includes(String(input || '').toLowerCase())
+      }
+    />
+  );
+}
 
 export default function DynamicForm({ fields, isUpdateForm = false }) {
   const [feedback, setFeedback] = useState();
@@ -335,6 +374,14 @@ function FormElement({ field, feedback, setFeedback }) {
         urlToRedirect={field.urlToRedirect}
         redirectLabel={field.redirectLabel}
       ></SelectAsync>
+    ),
+    comboAsync: (
+      <ComboAsync
+        entity={field.entity}
+        displayLabels={field.displayLabels}
+        outputValue={field.outputValue}
+        placeholder={field.placeholder || 'Pilih atau ketik manual...'}
+      />
     ),
 
     currency: (

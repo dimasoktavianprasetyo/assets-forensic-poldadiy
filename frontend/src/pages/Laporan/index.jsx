@@ -1,5 +1,6 @@
-import { Button, Card, Col, Row, message } from 'antd';
-import { FilePdfOutlined } from '@ant-design/icons';
+import { useState } from 'react';
+import { Button, Card, Col, Modal, Row, Space, message } from 'antd';
+import { EyeOutlined, FilePdfOutlined } from '@ant-design/icons';
 import { API_BASE_URL } from '@/config/serverApiConfig';
 
 const LAPORAN_LIST = [
@@ -35,10 +36,36 @@ const LAPORAN_LIST = [
   },
 ];
 
+const SETTINGS_STORAGE_KEY = 'sim_aset_bid_tik_settings';
+
+function buildLaporanUrl(jenis, isPreview = false, ts = '') {
+  const params = new URLSearchParams();
+  if (isPreview) params.set('preview', '1');
+  if (ts) params.set('t', String(ts));
+  try {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) || '{}');
+    if (saved.nama_instansi) params.set('instansi', saved.nama_instansi);
+    if (saved.nama_satker) params.set('satker', saved.nama_satker);
+    if (saved.alamat_markas) params.set('alamat', saved.alamat_markas);
+    if (saved.jabatan_penandatangan) params.set('jabatan', saved.jabatan_penandatangan);
+    if (saved.pangkat_kabid) params.set('pangkat', saved.pangkat_kabid);
+    if (saved.nama_kabid || saved.nama_pangkat_kabid) {
+      params.set('nama', saved.nama_kabid || saved.nama_pangkat_kabid);
+    }
+    if (saved.nrp_kabid) params.set('nrp', saved.nrp_kabid);
+  } catch {
+    // Abaikan jika localStorage tidak tersedia
+  }
+  const qs = params.toString();
+  return `${API_BASE_URL}laporan/pdf/${jenis}${qs ? `?${qs}` : ''}`;
+}
+
 export default function LaporanPage() {
+  const [previewReport, setPreviewReport] = useState(null);
+
   const handleDownload = (jenis, title) => {
     message.info(`Menyiapkan ekspor PDF berkop BID TIK Polda DIY: ${title}`);
-    window.open(`${API_BASE_URL}laporan/pdf/${jenis}`, '_blank');
+    window.open(buildLaporanUrl(jenis, false), '_blank');
   };
 
   return (
@@ -49,13 +76,61 @@ export default function LaporanPage() {
           <Col xs={24} md={12} key={lap.jenis}>
             <Card title={lap.title} bordered={false} className="whiteBox shadow">
               <p style={{ minHeight: 44, color: '#555' }}>{lap.desc}</p>
-              <Button type="primary" icon={<FilePdfOutlined />} onClick={() => handleDownload(lap.jenis, lap.title)}>
-                Unduh Laporan PDF
-              </Button>
+              <Space wrap>
+                <Button
+                  icon={<EyeOutlined />}
+                  onClick={() => setPreviewReport({ ...lap, ts: Date.now() })}
+                >
+                  Buka Laporan
+                </Button>
+                <Button
+                  type="primary"
+                  icon={<FilePdfOutlined />}
+                  onClick={() => handleDownload(lap.jenis, lap.title)}
+                >
+                  Unduh Laporan PDF
+                </Button>
+              </Space>
             </Card>
           </Col>
         ))}
       </Row>
+
+      <Modal
+        title={previewReport ? `Preview: ${previewReport.title}` : 'Preview Laporan'}
+        open={Boolean(previewReport)}
+        onCancel={() => setPreviewReport(null)}
+        destroyOnClose
+        width={980}
+        footer={[
+          <Button key="close" onClick={() => setPreviewReport(null)}>
+            Tutup
+          </Button>,
+          <Button
+            key="download"
+            type="primary"
+            icon={<FilePdfOutlined />}
+            onClick={() => previewReport && handleDownload(previewReport.jenis, previewReport.title)}
+          >
+            Cetak / Unduh PDF
+          </Button>,
+        ]}
+      >
+        {previewReport && (
+          <iframe
+            key={`${previewReport.jenis}-${previewReport.ts}`}
+            title={previewReport.title}
+            src={buildLaporanUrl(previewReport.jenis, true, previewReport.ts)}
+            style={{
+              width: '100%',
+              height: '68vh',
+              border: '1px solid #e2e8f0',
+              borderRadius: 6,
+              background: '#fff',
+            }}
+          />
+        )}
+      </Modal>
     </div>
   );
 }

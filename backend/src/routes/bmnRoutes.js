@@ -1,10 +1,26 @@
 const express = require('express');
+const fs = require('fs');
+const path = require('path');
 const { getPool } = require('../config/db');
 const { loginHandler, logoutHandler, requireAuth, requireRole, logActivity } = require('../middlewares/bmnAuth');
 const crud = require('../controllers/bmnCrudController');
 const { executeAndPersistKMeans, computeBookValue } = require('../services/kmeansOrchestrator');
 
 const router = express.Router();
+
+const LOGO_CACHE = {};
+function getReportLogoUri(filename) {
+  if (LOGO_CACHE[filename] !== undefined) return LOGO_CACHE[filename];
+  try {
+    const filePath = path.resolve(__dirname, '../../../frontend/public', filename);
+    const buf = fs.readFileSync(filePath);
+    const ext = path.extname(filename).toLowerCase().replace('.', '') || 'png';
+    LOGO_CACHE[filename] = `data:image/${ext};base64,${buf.toString('base64')}`;
+  } catch {
+    LOGO_CACHE[filename] = '';
+  }
+  return LOGO_CACHE[filename];
+}
 
 // Auth Endpoints
 router.post('/login', loginHandler);
@@ -753,19 +769,129 @@ router.get('/laporan/pdf/:jenis', async (req, res) => {
         .join('');
     }
 
+    const now = new Date();
+    const romanMonths = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+    const kodeMap = {
+      'inventaris-depresiasi': 'INV-BMN',
+      'sirkulasi-mutasi': 'SIRK-BAST',
+      'pemeliharaan-qc': 'HAR-QC',
+      'audit-kmeans': 'KMEANS-AUDIT',
+      'rekonsiliasi-bar': 'BAR-REKON',
+      'data-master': 'MASTER-BMN',
+    };
+    const descMap = {
+      'inventaris-depresiasi':
+        'Dokumen ini merupakan laporan resmi rekapitulasi inventarisasi serta perhitungan nilai buku dan penyusutan Barang Milik Negara (BMN) perangkat Teknologi Informasi dan Komunikasi di lingkungan Bidang Teknologi Informasi dan Komunikasi (BID TIK) Polda D.I. Yogyakarta. Penyusunan laporan ini berpedoman pada ketentuan penatausahaan dan penyusutan BMN (PMK Nomor 181/PMK.06/2016) sebagai bahan pertanggungjawaban administratif, pengendalian aset, serta dasar perencanaan pengadaan dan penghapusan perangkat.',
+      'sirkulasi-mutasi':
+        'Dokumen ini merupakan laporan resmi pertanggungjawaban sirkulasi peminjaman dan mutasi penempatan perangkat Barang Milik Negara (BMN) di lingkungan Bidang Teknologi Informasi dan Komunikasi (BID TIK) Polda D.I. Yogyakarta. Dokumen ini diterbitkan sebagai bukti tertib administrasi serah terima melalui Berita Acara Serah Terima (BAST), pemantauan status penguasaan perangkat antar Satuan Kerja maupun personel, serta pengendalian ketepatan waktu pengembalian aset dinas.',
+      'pemeliharaan-qc':
+        'Dokumen ini merupakan laporan resmi pelaksanaan pemeliharaan, perbaikan, penerbitan Surat Perintah Kerja (SPK) kepada rekanan pelaksana, serta hasil uji kelayakan teknis (Quality Control) atas perangkat TIK Barang Milik Negara (BMN) pada BID TIK Polda D.I. Yogyakarta. Laporan ini berfungsi sebagai instrumen pengawasan mutu layanan perbaikan, akuntabilitas realisasi anggaran pemeliharaan, dan dasar evaluasi kelaikan operasional perangkat dinas.',
+      'audit-kmeans':
+        'Dokumen ini merupakan laporan resmi hasil analisis pemetaan risiko dan deteksi dini indikasi penyimpangan pengelolaan Barang Milik Negara (BMN) pada BID TIK Polda D.I. Yogyakarta menggunakan metode K-Means Clustering. Laporan ini disusun sebagai bahan pendukung pengawasan internal dan tindak lanjut audit investigatif pimpinan dalam menjaga transparansi, efisiensi biaya pemeliharaan, serta kepatuhan pemanfaatan aset dinas.',
+      'rekonsiliasi-bar':
+        'Dokumen ini merupakan laporan resmi hasil pelaksanaan stock opname dan penyusunan Berita Acara Rekonsiliasi (BAR) Barang Milik Negara (BMN) pada BID TIK Polda D.I. Yogyakarta. Dokumen ini menjadi acuan resmi pencocokan antara catatan pembukuan inventaris sistem dengan kondisi fisik serta keberadaan aset di lapangan guna menjamin keakuratan dan keabsahan laporan aset instansi.',
+      'data-master':
+        'Dokumen ini merupakan laporan resmi daftar induk referensi tata kelola Barang Milik Negara (BMN) di lingkungan BID TIK Polda D.I. Yogyakarta, yang mencakup rincian Satuan Kerja, Personel penanggung jawab, Klasifikasi Kategori Aset, serta Vendor pelaksana mitra pemeliharaan. Dokumen ini digunakan sebagai standar rujukan administratif dalam seluruh proses penatausahaan, distribusi, dan pemeliharaan perangkat TIK.',
+    };
+    const docDesc =
+      descMap[jenis] ||
+      'Dokumen ini merupakan laporan resmi administrasi pengelolaan Barang Milik Negara (BMN) di lingkungan Bidang Teknologi Informasi dan Komunikasi (BID TIK) Polda D.I. Yogyakarta.';
+    const kodeLap = kodeMap[jenis] || 'UMUM';
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const noLaporan = `LAP/${kodeLap}/BID-TIK/${romanMonths[now.getMonth()]}/${now.getFullYear()}/${pad2(now.getDate())}${pad2(now.getHours())}${pad2(now.getMinutes())}`;
+    const tglCetak = now.toLocaleDateString('id-ID', {
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+    });
+    const jamCetak = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())} WIB`;
+    const tglTtd = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+    const escHtml = (v) =>
+      String(v || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    const kopInstansi = escHtml(req.query.instansi || 'KEPOLISIAN DAERAH D.I. YOGYAKARTA');
+    const kopSatker = escHtml(req.query.satker || 'BIDANG TEKNOLOGI INFORMASI DAN KOMUNIKASI (BID TIK)');
+    const kopAlamat = escHtml(req.query.alamat || 'Jl. Ringroad Utara, Condongcatur, Depok, Sleman, D.I. Yogyakarta 55283');
+    const jabatanTtd = escHtml(req.query.jabatan || 'Kepala Bidang TIK Polda D.I. Yogyakarta');
+    const pangkatTtd = escHtml(req.query.pangkat || '');
+    const namaTtd = escHtml(req.query.nama || 'Subbagrenmin / Pejabat Berwenang');
+    const nrpTtd = escHtml(req.query.nrp || '');
+    const pangkatNrpLine = [pangkatTtd, nrpTtd ? `NRP ${nrpTtd}` : ''].filter(Boolean).join(' · ');
+
+    const logoPolda = getReportLogoUri('Lambang_Polda_DIY.png');
+    const logoTik = getReportLogoUri('TIK_POLRI.png');
+    const logoHologram = getReportLogoUri('Hologram_SIM_ASET.jpg');
+
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.send(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${judul}</title>
-      <style>body{font-family:Arial,sans-serif;padding:30px;color:#111}table{width:100%;border-collapse:collapse;margin-top:20px}
-      th,td{border:1px solid #333;padding:8px;font-size:12px;text-align:left}th{background:#f0f0f0}.kop{text-align:center;border-bottom:3px double #000;padding-bottom:10px;margin-bottom:20px}</style>
+      <style>
+        *{box-sizing:border-box}
+        body{font-family:Arial,sans-serif;padding:28px 34px;color:#111;margin:0}
+        .kop{display:flex;align-items:center;justify-content:space-between;border-bottom:3px double #000;padding-bottom:12px;margin-bottom:18px;gap:14px}
+        .kop-logo{width:64px;height:64px;object-fit:contain}
+        .kop-text{flex:1;text-align:center;line-height:1.35}
+        .kop-text .instansi{font-size:14px;font-weight:700;letter-spacing:0.3px}
+        .kop-text .satker{font-size:15px;font-weight:700}
+        .kop-text .alamat{font-size:11px;color:#333;margin-top:2px}
+        .judul-wrap{text-align:center;margin-bottom:12px}
+        .judul-wrap h3{margin:0 0 4px;text-transform:uppercase;font-size:15px;letter-spacing:0.4px}
+        .judul-wrap .nomor{font-size:12px;font-weight:600;color:#222}
+        .doc-desc{text-align:left;font-size:12px;line-height:1.55;color:#1e293b;margin-bottom:14px}
+        .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;padding:8px 12px;font-size:11.5px;margin-bottom:14px}
+        table{width:100%;border-collapse:collapse;margin-top:10px}
+        th,td{border:1px solid #333;padding:7px 8px;font-size:11.5px;text-align:left}
+        th{background:#f0f0f0;font-weight:700}
+        .ttd-wrap{margin-top:34px;display:flex;justify-content:flex-end}
+        .ttd-box{width:270px;text-align:center;font-size:12px;line-height:1.5}
+        .ttd-space{height:64px}
+        .doc-footer{margin-top:28px;padding-top:12px;border-top:1px dashed #94a3b8;display:flex;align-items:center;gap:14px;font-size:10.5px;color:#475569;line-height:1.45}
+        .holo-img{flex-shrink:0;width:86px;height:86px;object-fit:contain;border-radius:50%}
+        @media print{body{padding:14px 18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+      </style>
       </head><body>
       <div class="kop">
-        <div><strong>KEPOLISIAN DAERAH D.I. YOGYAKARTA</strong></div>
-        <div><strong>BIDANG TEKNOLOGI INFORMASI DAN KOMUNIKASI (BID TIK)</strong></div>
-        <div style="font-size:12px">Jl. Ringroad Utara, Condongcatur, Depok, Sleman, D.I. Yogyakarta 55283</div>
+        ${logoPolda ? `<img class="kop-logo" src="${logoPolda}" alt="Logo Polda DIY" />` : '<div class="kop-logo"></div>'}
+        <div class="kop-text">
+          <div class="instansi">KEPOLISIAN NEGARA REPUBLIK INDONESIA</div>
+          <div class="instansi">${kopInstansi}</div>
+          <div class="satker">${kopSatker}</div>
+          <div class="alamat">${kopAlamat}</div>
+        </div>
+        ${logoTik ? `<img class="kop-logo" src="${logoTik}" alt="Logo TIK Polri" />` : '<div class="kop-logo"></div>'}
       </div>
-      <h3 style="text-align:center;text-transform:uppercase">${judul}</h3>
+      <div class="judul-wrap">
+        <h3>${judul}</h3>
+        <div class="nomor">Nomor: ${noLaporan}</div>
+      </div>
+      <div class="doc-desc">${docDesc}</div>
+      <div class="meta">
+        <div><strong>Dicetak pada:</strong> ${tglCetak} · ${jamCetak}</div>
+        <div><strong>Status Dokumen:</strong> Resmi Internal</div>
+      </div>
       <table><thead>${thead}</thead><tbody>${tbody}</tbody></table>
-      <script>window.print()</script></body></html>`);
+      <div class="ttd-wrap">
+        <div class="ttd-box">
+          <div>Yogyakarta, ${tglTtd}</div>
+          <div><strong>Mengetahui,</strong></div>
+          <div><strong>${jabatanTtd}</strong></div>
+          <div class="ttd-space"></div>
+          <div style="border-top:1px solid #333;padding-top:4px;font-weight:700">${namaTtd}</div>
+          ${pangkatNrpLine ? `<div style="font-size:11px;color:#333;margin-top:2px">${pangkatNrpLine}</div>` : ''}
+        </div>
+      </div>
+      <div class="doc-footer">
+        ${logoHologram ? `<img class="holo-img" src="${logoHologram}" alt="Segel Hologram SIM-ASET" />` : ''}
+        <div>
+          <div style="font-weight:700;color:#0f172a;margin-bottom:2px">Dokumen ini dicetak secara otomatis melalui sistem SIM-ASET BID TIK POLDA DIY</div>
+          <div>SIM-ASET BID TIK POLDA DIY merupakan Sistem Informasi Manajemen Aset dan Inventaris Barang Milik Negara (BMN) serta Deteksi Dini Indikasi Fraud Berbasis <em>K-Means Clustering</em> pada Bidang Teknologi Informasi dan Komunikasi Kepolisian Daerah Daerah Istimewa Yogyakarta.</div>
+          <div style="margin-top:3px;color:#64748b">Ref. Dokumen: ${noLaporan} · Dicetak: ${tglCetak} ${jamCetak}</div>
+        </div>
+      </div>
+      ${req.query.preview === '1' ? '' : '<script>window.print()</script>'}</body></html>`);
   } catch (err) {
     return res.status(500).send(err.message);
   }
@@ -1094,13 +1220,25 @@ router.get('/notifications', requireAuth, async (req, res) => {
          ORDER BY e.id_alert DESC LIMIT 10`
       );
       alertRows.forEach((r) => {
+        const riskLabel =
+          r.tingkat_risiko === 'Merah'
+            ? 'Anomali / Indikasi Fraud'
+            : r.tingkat_risiko === 'Kuning'
+              ? 'Waspada'
+              : 'Normal';
+        const riskColor =
+          r.tingkat_risiko === 'Merah'
+            ? '#cf1322'
+            : r.tingkat_risiko === 'Kuning'
+              ? '#d48806'
+              : '#389e0d';
         list.push({
           id: `ew-${r.id_alert}`,
           kategori: 'Early Warning & Audit',
           title: `${r.nama_perangkat} (${r.kode_bmn})`,
-          desc: `Early Warning ${r.tingkat_risiko} - ${r.status_alert}`,
-          tag: r.tingkat_risiko,
-          color: r.tingkat_risiko === 'Merah' ? '#cf1322' : '#d48806',
+          desc: `Early Warning ${riskLabel} - ${r.status_alert}`,
+          tag: riskLabel,
+          color: riskColor,
           waktu: fmtWaktu(r.created_at),
           ts: r.created_at ? new Date(r.created_at).getTime() : 0,
           path: '/early-warning',
