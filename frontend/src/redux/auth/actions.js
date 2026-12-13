@@ -19,6 +19,7 @@ export const login =
       };
       window.localStorage.setItem('auth', JSON.stringify(auth_state));
       window.localStorage.removeItem('isLogout');
+      window.sessionStorage.setItem('sim_aset_just_logged_in', '1');
       dispatch({
         type: actionTypes.REQUEST_SUCCESS,
         payload: data.result,
@@ -66,6 +67,7 @@ export const verify =
       };
       window.localStorage.setItem('auth', JSON.stringify(auth_state));
       window.localStorage.removeItem('isLogout');
+      window.sessionStorage.setItem('sim_aset_just_logged_in', '1');
       dispatch({
         type: actionTypes.REQUEST_SUCCESS,
         payload: data.result,
@@ -94,6 +96,7 @@ export const resetPassword =
       };
       window.localStorage.setItem('auth', JSON.stringify(auth_state));
       window.localStorage.removeItem('isLogout');
+      window.sessionStorage.setItem('sim_aset_just_logged_in', '1');
       dispatch({
         type: actionTypes.REQUEST_SUCCESS,
         payload: data.result,

@@ -97,7 +97,7 @@ export default function ErpCrmApp() {
         sessionStorage.removeItem('sim_aset_just_logged_in');
         Modal.success({
           title: `Selamat Datang, ${currentAdmin?.name || 'Pengguna'}!`,
-          content: 'Halo, selamat datang dan selamat bekerja kembali di SIM-ASET BID TIK POLDA DIY.',
+          content: 'Anda berhasil masuk. Halo, selamat datang dan selamat bekerja kembali di SIM-ASET BID TIK POLDA DIY.',
           okText: 'Mulai Bekerja',
           centered: true,
         });
