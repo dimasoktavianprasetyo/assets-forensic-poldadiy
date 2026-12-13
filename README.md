@@ -125,8 +125,8 @@ npm run dev
 Aplikasi web berjalan di `http://localhost:3000`.
 
 ### Akun Login Default (Simulasi)
-- **Email:** `admin@admin.com`
-- **Password:** `admin123`
+- **Email:** `admin@polda-diy.polri.go.id`
+- **Password:** `adminpoldadiy!2026`
 
 ---
 

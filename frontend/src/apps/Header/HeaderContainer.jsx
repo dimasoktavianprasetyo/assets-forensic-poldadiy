@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { AutoComplete, Avatar, Dropdown, Input, Layout, Badge, Button, Tag } from 'antd';
+import { AutoComplete, Avatar, Dropdown, Input, Layout, Badge, Button, Modal, Tag } from 'antd';
 import { request } from '@/request';
 import { useSecureNavigate } from '@/utils/urlSecurity';
 import {
@@ -124,6 +124,17 @@ export default function HeaderContent() {
     </div>
   );
 
+  const confirmLogout = () => {
+    Modal.confirm({
+      title: 'Konfirmasi Keluar Sistem',
+      content: 'Apakah Anda yakin ingin keluar dari aplikasi SIM-ASET BID TIK POLDA DIY?',
+      okText: 'Ya, Keluar',
+      cancelText: 'Batal',
+      okButtonProps: { danger: true },
+      onOk: () => navigate('/logout'),
+    });
+  };
+
   const items = [
     {
       label: <ProfileDropdown className="headerDropDownMenu" />,
@@ -144,7 +155,7 @@ export default function HeaderContent() {
     {
       icon: <LogoutOutlined />,
       key: 'logout',
-      label: <span onClick={() => navigate('/logout')}>{translate('logout')}</span>,
+      label: <span onClick={confirmLogout}>{translate('logout')}</span>,
     },
   ];
 

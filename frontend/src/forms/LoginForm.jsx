@@ -24,7 +24,7 @@ export default function LoginForm() {
       >
         <Input
           prefix={<UserOutlined className="site-form-item-icon" />}
-          placeholder={'admin@admin.com'}
+          placeholder="Masukkan email dinas resmi"
           type="email"
           size="large"
         />
@@ -41,7 +41,7 @@ export default function LoginForm() {
       >
         <Input.Password
           prefix={<LockOutlined className="site-form-item-icon" />}
-          placeholder={'admin123'}
+          placeholder="Masukkan kata sandi Anda"
           size="large"
         />
       </Form.Item>

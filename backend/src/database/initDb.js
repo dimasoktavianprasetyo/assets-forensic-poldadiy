@@ -26,20 +26,21 @@ async function initDatabase() {
     console.log('✅ 5 Role RBAC berhasil di-seed.');
   }
 
-  // 2. Seed Default Users (admin@admin.com / admin123 + contoh 4 role lain)
+  // 2. Seed Default Users (admin@polda-diy.polri.go.id / adminpoldadiy!2026 + contoh 4 role lain)
   const [existingUsers] = await pool.query('SELECT COUNT(*) AS cnt FROM users');
   if (existingUsers[0].cnt === 0) {
+    const adminHash = bcrypt.hashSync('adminpoldadiy!2026', 10);
     const hash = bcrypt.hashSync('admin123', 10);
     await pool.query(
       `INSERT INTO users (id_role, nama, email, password_hash, status, enabled) VALUES
-      (1, 'Admin Subbagrenmin', 'admin@admin.com', ?, 'Aktif', 1),
+      (1, 'Admin Subbagrenmin BID TIK', 'admin@polda-diy.polri.go.id', ?, 'Aktif', 1),
       (2, 'Bripka Andi Pratama', 'teknisi@polda-diy.polri.go.id', ?, 'Aktif', 1),
       (3, 'Iptu Budi Santoso', 'satker@polda-diy.polri.go.id', ?, 'Aktif', 1),
       (4, 'Kompol Hendra Wijaya', 'auditor@polda-diy.polri.go.id', ?, 'Aktif', 1),
       (5, 'Kombes Pol Ahmad Fauzi', 'kabid@polda-diy.polri.go.id', ?, 'Aktif', 1)`,
-      [hash, hash, hash, hash, hash]
+      [adminHash, hash, hash, hash, hash]
     );
-    console.log('✅ 5 User default (admin@admin.com / admin123) berhasil di-seed.');
+    console.log('✅ 5 User default (admin@polda-diy.polri.go.id / adminpoldadiy!2026) berhasil di-seed.');
   }
 
   // 3. Seed Master Data, Aset TIK, Pemeliharaan, & Sirkulasi jika masih kosong

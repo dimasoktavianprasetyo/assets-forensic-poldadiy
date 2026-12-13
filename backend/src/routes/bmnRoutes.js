@@ -513,7 +513,7 @@ router.post('/audit/:alertId', requireAuth, requireRole(['pengawas_internal', 'a
 router.get('/logs', requireAuth, async (req, res) => {
   const pool = await getPool();
   const [rows] = await pool.query(
-    `SELECT l.id_log AS id, DATE_FORMAT(l.created_at, '%d/%m/%Y %H:%i') AS waktu,
+    `SELECT l.id_log AS id, l.created_at, DATE_FORMAT(l.created_at, '%d/%m/%Y %H:%i') AS waktu,
             COALESCE(u.email, 'system') AS user, l.aktivitas AS aksi, l.ip_address AS ip
      FROM log_aktivitas_sistem l LEFT JOIN users u ON l.id_user = u.id_user
      ORDER BY l.id_log DESC LIMIT 100`

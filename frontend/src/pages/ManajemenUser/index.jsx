@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button, Card, Form, Input, Modal, Select, Space, Switch, Tabs, Table, Tag, Popconfirm, message } from 'antd';
 import { UserOutlined, SafetyOutlined, HistoryOutlined, PlusOutlined, EditOutlined, DeleteOutlined, ReloadOutlined } from '@ant-design/icons';
 import { request } from '@/request';
+import { useDate } from '@/settings';
 
 const PERMISSION_MODULES = [
   { key: 'master_data', label: 'Master & Aset' },
@@ -49,6 +50,7 @@ const AUDIT_LOGS = [
 ];
 
 export default function ManajemenUserPage() {
+  const { dateFormat, formatDateTime } = useDate();
   const [users, setUsers] = useState(INITIAL_USERS);
   const [roles, setRoles] = useState(ROLES_DATA);
   const [personelList, setPersonelList] = useState([]);
@@ -194,7 +196,7 @@ export default function ManajemenUserPage() {
                     <Button size="small" icon={<EditOutlined />} onClick={() => openEditModal(record)}>
                       Ubah Role
                     </Button>
-                    {record.email !== 'admin@admin.com' && (
+                    {record.email !== 'admin@polda-diy.polri.go.id' && (
                       <Popconfirm title="Hapus pengguna ini?" onConfirm={() => handleDeleteUser(record._id)}>
                         <Button size="small" danger icon={<DeleteOutlined />} />
                       </Popconfirm>
@@ -327,10 +329,18 @@ export default function ManajemenUserPage() {
           rowKey="id"
           dataSource={auditLogs}
           columns={[
-            { title: 'Waktu (DD/MM/YYYY)', dataIndex: 'waktu' },
+            {
+              title: `Waktu (${dateFormat})`,
+              dataIndex: 'created_at',
+              render: (dt, record) => (dt ? formatDateTime(dt) : record.waktu),
+            },
             { title: 'Pengguna', dataIndex: 'user' },
             { title: 'Aktivitas Sistem', dataIndex: 'aksi' },
-            { title: 'IP Address', dataIndex: 'ip' },
+            {
+              title: 'IP Address',
+              dataIndex: 'ip',
+              render: (ip) => (ip === '::1' ? '127.0.0.1' : String(ip || '-').replace(/^::ffff:/i, '')),
+            },
           ]}
           pagination={{ pageSize: 10 }}
         />

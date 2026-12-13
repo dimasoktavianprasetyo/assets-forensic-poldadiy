@@ -6,7 +6,13 @@ const { getPool } = require('../config/db');
 async function logActivity(idUser, aktivitas, req) {
   try {
     const pool = await getPool();
-    const ip = req?.ip || req?.connection?.remoteAddress || '127.0.0.1';
+    const forwarded = req?.headers?.['x-forwarded-for'];
+    const rawIp =
+      (typeof forwarded === 'string' && forwarded.split(',')[0].trim()) ||
+      req?.ip ||
+      req?.connection?.remoteAddress ||
+      '127.0.0.1';
+    const ip = rawIp === '::1' ? '127.0.0.1' : rawIp.replace(/^::ffff:/i, '');
     await pool.query(
       'INSERT INTO log_aktivitas_sistem (id_user, aktivitas, ip_address) VALUES (?, ?, ?)',
       [idUser || null, aktivitas, ip]

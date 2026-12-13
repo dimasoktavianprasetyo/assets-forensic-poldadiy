@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useProfileContext } from '@/context/profileContext';
 import { generate as uniqueId } from 'shortid';
 import { EditOutlined, LockOutlined, LogoutOutlined } from '@ant-design/icons';
-import { Avatar, Button, Col, Descriptions, Divider, Row } from 'antd';
+import { Avatar, Button, Col, Descriptions, Divider, Modal, Row } from 'antd';
 import { PageHeader } from '@ant-design/pro-layout';
 import { useSelector } from 'react-redux';
 
@@ -97,7 +97,16 @@ const AdminInfo = ({ config }) => {
         key={`${uniqueId()}`}
         icon={<LogoutOutlined />}
         className="right"
-        onClick={() => navigate('/logout')}
+        onClick={() =>
+          Modal.confirm({
+            title: 'Konfirmasi Keluar Sistem',
+            content: 'Apakah Anda yakin ingin keluar dari aplikasi SIM-ASET BID TIK POLDA DIY?',
+            okText: 'Ya, Keluar',
+            cancelText: 'Batal',
+            okButtonProps: { danger: true },
+            onOk: () => navigate('/logout'),
+          })
+        }
       >
         {translate('Logout')}
       </Button>
