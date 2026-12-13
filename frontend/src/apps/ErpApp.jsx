@@ -4,7 +4,7 @@ import { selectAppSettings } from '@/redux/settings/selectors';
 import { selectCurrentAdmin } from '@/redux/auth/selectors';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Button, Layout, Result } from 'antd';
+import { Button, Layout, Modal, Result } from 'antd';
 import { computeRouteHash } from '@/utils/urlSecurity';
 
 import { useAppContext } from '@/context/appContext';
@@ -52,12 +52,10 @@ export default function ErpCrmApp() {
       const currentKey = params.get('k');
 
       if (location.pathname === '/' || location.pathname === '/logout') {
-        if (!currentKey) {
+        if (!currentKey || currentKey !== expected) {
           params.set('k', expected);
           setRouteBlocked(false);
           navigate(`${location.pathname}?${params.toString()}`, { replace: true });
-        } else if (currentKey !== expected) {
-          setRouteBlocked(true);
         } else {
           setRouteBlocked(false);
         }
@@ -91,6 +89,23 @@ export default function ErpCrmApp() {
   // const appSettings = useSelector(selectAppSettings);
 
   const { isSuccess: settingIsloaded } = useSelector(selectSettings);
+
+  useEffect(() => {
+    if (!settingIsloaded || !currentAdmin?.token) return;
+    try {
+      if (sessionStorage.getItem('sim_aset_just_logged_in') === '1') {
+        sessionStorage.removeItem('sim_aset_just_logged_in');
+        Modal.success({
+          title: `Selamat Datang, ${currentAdmin?.name || 'Pengguna'}!`,
+          content: 'Halo, selamat datang dan selamat bekerja kembali di SIM-ASET BID TIK POLDA DIY.',
+          okText: 'Mulai Bekerja',
+          centered: true,
+        });
+      }
+    } catch {
+      // Ignore storage error
+    }
+  }, [settingIsloaded, currentAdmin?.token]);
 
   // useEffect(() => {
   //   const { loadDefaultLang } = storePersist.get('firstVisit');

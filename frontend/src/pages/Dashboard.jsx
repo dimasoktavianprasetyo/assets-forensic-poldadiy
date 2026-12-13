@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { Card, Col, Row, Statistic, Tag, Table, Progress, Button, Space, Badge, Select } from 'antd';
 import { useSecureNavigate } from '@/utils/urlSecurity';
+import { selectCurrentAdmin } from '@/redux/auth/selectors';
 import {
   LaptopOutlined,
   CheckCircleOutlined,
@@ -74,6 +76,10 @@ const FALLBACK_SUMMARY = {
 
 export default function Dashboard() {
   const navigate = useSecureNavigate();
+  const currentAdmin = useSelector(selectCurrentAdmin);
+  const role = currentAdmin?.role;
+  const canAccessKMeans = ['admin_subbagrenmin', 'pengawas_internal'].includes(role);
+  const canAccessLaporan = ['admin_subbagrenmin', 'pengawas_internal', 'kabid_tik'].includes(role);
   const [periode, setPeriode] = useState('2026');
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState(FALLBACK_SUMMARY);
@@ -234,12 +240,16 @@ export default function Dashboard() {
                 { value: 'all', label: 'Semua (2021-2026)' },
               ]}
             />
-            <Button icon={<RadarChartOutlined />} onClick={() => navigate('/kmeans-analytics')}>
-              Analitik K-Means
-            </Button>
-            <Button type="primary" icon={<FilePdfOutlined />} onClick={() => navigate('/laporan')}>
-              Cetak Laporan PDF
-            </Button>
+            {canAccessKMeans && (
+              <Button icon={<RadarChartOutlined />} onClick={() => navigate('/kmeans-analytics')}>
+                Analitik K-Means
+              </Button>
+            )}
+            {canAccessLaporan && (
+              <Button type="primary" icon={<FilePdfOutlined />} onClick={() => navigate('/laporan')}>
+                Cetak Laporan PDF
+              </Button>
+            )}
           </Space>
         </Col>
       </Row>

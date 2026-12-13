@@ -200,7 +200,7 @@ export default function EarlyWarningPage() {
         title={
           <span>
             <AlertOutlined style={{ color: '#ff4d4f', marginRight: 8 }} />
-            Early Warning Alert & Audit Investigasi (Pengawas Internal) ({filteredAlerts.length})
+            Early Warning Alert & Audit Investigasi ({filteredAlerts.length})
           </span>
         }
         extra={

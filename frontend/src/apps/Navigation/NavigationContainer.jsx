@@ -109,7 +109,7 @@ function Sidebar({ collapsible, isMobile = false }) {
       key: 'kmeans-analytics',
       icon: <RadarChartOutlined />,
       label: 'Analitik K-Means',
-      roles: ['admin_subbagrenmin', 'pengawas_internal', 'kabid_tik'],
+      roles: ['admin_subbagrenmin', 'pengawas_internal'],
     },
     {
       key: 'early-warning',

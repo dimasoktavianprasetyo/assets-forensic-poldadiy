@@ -25,7 +25,14 @@ const LoginPage = () => {
   };
 
   useEffect(() => {
-    if (isSuccess) navigate('/');
+    if (isSuccess) {
+      try {
+        sessionStorage.setItem('sim_aset_just_logged_in', '1');
+      } catch {
+        // Ignore storage error
+      }
+      navigate('/');
+    }
   }, [isSuccess]);
 
   const FormContainer = () => {
