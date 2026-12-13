@@ -207,7 +207,7 @@ async function extractAssetFeatures() {
   const maintByKode = new Map();
   for (const m of maintRows) {
     if (m.id_aset) maintById.set(m.id_aset, m);
-    if (m.kode_bmn) maintByKode.set(m.kode_bmn, m);
+    else if (m.kode_bmn) maintByKode.set(m.kode_bmn, m);
   }
   const circByKode = new Map();
   for (const c of circRows) {

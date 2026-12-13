@@ -686,6 +686,7 @@ router.get('/laporan/pdf/:jenis', async (req, res) => {
     const { jenis } = req.params;
     let thead = '';
     let tbody = '';
+    let customBodyHtml = '';
     let judul = jenis.replace(/-/g, ' ');
 
     if (jenis === 'sirkulasi-mutasi') {
@@ -732,17 +733,7 @@ router.get('/laporan/pdf/:jenis', async (req, res) => {
       const kategoriHtml = kategoriRows.map((r, i) => `<tr><td>${i + 1}</td><td>${r.kode_kategori}</td><td>${r.nama_kategori}</td><td>${r.masa_manfaat_default} Tahun</td></tr>`).join('');
       const vendorHtml = vendorRows.map((r, i) => `<tr><td>${i + 1}</td><td>${r.nama_vendor}</td><td>${r.npwp || '-'}</td><td>${r.telepon || '-'}</td><td>${r.status_vendor}</td></tr>`).join('');
 
-      res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      return res.send(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${judul}</title>
-        <style>body{font-family:Arial,sans-serif;padding:30px;color:#111}h4{margin:22px 0 6px}table{width:100%;border-collapse:collapse;margin-bottom:14px}
-        th,td{border:1px solid #333;padding:7px;font-size:12px;text-align:left}th{background:#f0f0f0}.kop{text-align:center;border-bottom:3px double #000;padding-bottom:10px;margin-bottom:20px}</style>
-        </head><body>
-        <div class="kop">
-          <div><strong>KEPOLISIAN DAERAH D.I. YOGYAKARTA</strong></div>
-          <div><strong>BIDANG TEKNOLOGI INFORMASI DAN KOMUNIKASI (BID TIK)</strong></div>
-          <div style="font-size:12px">Jl. Ringroad Utara, Condongcatur, Depok, Sleman, D.I. Yogyakarta 55283</div>
-        </div>
-        <h3 style="text-align:center;text-transform:uppercase">${judul}</h3>
+      customBodyHtml = `
         <h4>1. Daftar Satuan Kerja (Satker)</h4>
         <table><thead><tr><th>No</th><th>Kode Satker</th><th>Nama Satker</th><th>Pimpinan</th><th>Telepon</th></tr></thead><tbody>${satkerHtml}</tbody></table>
         <h4>2. Daftar Personel (NRP)</h4>
@@ -750,8 +741,7 @@ router.get('/laporan/pdf/:jenis', async (req, res) => {
         <h4>3. Daftar Kategori Aset BMN</h4>
         <table><thead><tr><th>No</th><th>Kode Kategori</th><th>Nama Kategori</th><th>Masa Manfaat</th></tr></thead><tbody>${kategoriHtml}</tbody></table>
         <h4>4. Daftar Vendor Pelaksana</h4>
-        <table><thead><tr><th>No</th><th>Nama Vendor</th><th>NPWP</th><th>Telepon</th><th>Status</th></tr></thead><tbody>${vendorHtml}</tbody></table>
-        <script>window.print()</script></body></html>`);
+        <table><thead><tr><th>No</th><th>Nama Vendor</th><th>NPWP</th><th>Telepon</th><th>Status</th></tr></thead><tbody>${vendorHtml}</tbody></table>`;
     } else {
       judul = 'Laporan Inventaris & Depresiasi Aset TIK (BMN)';
       const [assets] = await pool.query('SELECT * FROM aset_tik WHERE removed = 0');
@@ -761,8 +751,8 @@ router.get('/laporan/pdf/:jenis', async (req, res) => {
           const { bookValue } = computeBookValue(a.nilai_perolehan, a.masa_manfaat_thn, a.tgl_perolehan);
           return `<tr>
             <td>${idx + 1}</td><td>${a.kode_bmn}</td><td>${a.nama_perangkat}</td><td>${a.merk_tipe}</td>
-            <td>Rp ${Number(a.nilai_perolehan).toLocaleString('id-ID')}</td>
-            <td>Rp ${Math.round(bookValue).toLocaleString('id-ID')}</td>
+            <td class="nowrap">Rp ${Number(a.nilai_perolehan).toLocaleString('id-ID')}</td>
+            <td class="nowrap">Rp ${Math.round(bookValue).toLocaleString('id-ID')}</td>
             <td>${a.kondisi}</td><td>${a.status_operasional}</td>
           </tr>`;
         })
@@ -845,6 +835,7 @@ router.get('/laporan/pdf/:jenis', async (req, res) => {
         table{width:100%;border-collapse:collapse;margin-top:10px}
         th,td{border:1px solid #333;padding:7px 8px;font-size:11.5px;text-align:left}
         th{background:#f0f0f0;font-weight:700}
+        .nowrap{white-space:nowrap}
         .ttd-wrap{margin-top:34px;display:flex;justify-content:flex-end}
         .ttd-box{width:270px;text-align:center;font-size:12px;line-height:1.5}
         .ttd-space{height:64px}
@@ -872,7 +863,7 @@ router.get('/laporan/pdf/:jenis', async (req, res) => {
         <div><strong>Dicetak pada:</strong> ${tglCetak} · ${jamCetak}</div>
         <div><strong>Status Dokumen:</strong> Resmi Internal</div>
       </div>
-      <table><thead>${thead}</thead><tbody>${tbody}</tbody></table>
+      ${customBodyHtml || `<table><thead>${thead}</thead><tbody>${tbody}</tbody></table>`}
       <div class="ttd-wrap">
         <div class="ttd-box">
           <div>Yogyakarta, ${tglTtd}</div>

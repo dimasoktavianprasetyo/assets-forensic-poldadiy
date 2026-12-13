@@ -282,7 +282,7 @@ async function createEntity(req, res) {
   }
 
   if (entity === 'sirkulasi') {
-    if (req.user?.role === 'satker') {
+    if ((req.user?.kode_role || req.user?.role) === 'satker') {
       body.status_pinjam = 'Menunggu Verifikasi';
       delete body.tgl_kembali_aktual;
     }
@@ -406,7 +406,7 @@ async function updateEntity(req, res) {
 
   const pool = await getPool();
   const body = { ...req.body };
-  if (entity === 'sirkulasi' && req.user?.role === 'satker') {
+  if (entity === 'sirkulasi' && (req.user?.kode_role || req.user?.role) === 'satker') {
     if (body.status_pinjam !== undefined && body.status_pinjam !== 'Menunggu Verifikasi') {
       return res.status(403).json({
         success: false,

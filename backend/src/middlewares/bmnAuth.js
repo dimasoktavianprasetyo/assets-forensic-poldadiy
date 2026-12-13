@@ -23,59 +23,69 @@ async function logActivity(idUser, aktivitas, req) {
 }
 
 async function loginHandler(req, res) {
-  const { email, password } = req.body || {};
-  if (!email || !password) {
-    return res.status(400).json({ success: false, result: null, message: 'Email dan kata sandi wajib diisi.' });
+  try {
+    const { email, password } = req.body || {};
+    if (!email || !password) {
+      return res.status(400).json({ success: false, result: null, message: 'Email dan kata sandi wajib diisi.' });
+    }
+
+    const pool = await getPool();
+    const [rows] = await pool.query(
+      `SELECT u.*, r.kode_role, r.nama_role
+       FROM users u
+       JOIN roles r ON u.id_role = r.id_role
+       WHERE u.email = ? AND u.removed = 0 LIMIT 1`,
+      [email.trim().toLowerCase()]
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).json({ success: false, result: null, message: 'Akun tidak ditemukan.' });
+    }
+
+    const user = rows[0];
+    if (!user.enabled || user.status !== 'Aktif') {
+      return res.status(403).json({ success: false, result: null, message: 'Akun dinonaktifkan.' });
+    }
+
+    const isMatch = bcrypt.compareSync(password, user.password_hash);
+    if (!isMatch) {
+      return res.status(403).json({ success: false, result: null, message: 'Kata sandi salah.' });
+    }
+
+    const sessionKey = crypto.randomBytes(32).toString('hex');
+    const token = jwt.sign(
+      { id: user.id_user, role: user.kode_role, sk: sessionKey.slice(0, 16) },
+      process.env.JWT_SECRET || 'sim_aset_secret',
+      { expiresIn: req.body.remember ? '365d' : '24h' }
+    );
+
+    await logActivity(user.id_user, `Login Sistem (${user.nama_role})`, req);
+
+    return res.status(200).json({
+      success: true,
+      result: {
+        _id: user.id_user,
+        name: user.nama,
+        surname: '',
+        role: user.kode_role,
+        roleName: user.nama_role,
+        email: user.email,
+        photo: user.photo,
+        token,
+        sessionKey,
+        maxAge: req.body.remember ? 365 : null,
+      },
+      message: 'Berhasil masuk ke SIM-ASET BID TIK POLDA DIY',
+    });
+  } catch (err) {
+    return res.status(500).json({
+      success: false,
+      result: null,
+      message: err?.code === 'ECONNREFUSED'
+        ? 'Database MySQL belum aktif (127.0.0.1:3306). Silakan nyalakan MySQL di Laragon.'
+        : 'Gagal memproses login: ' + (err?.message || 'Internal server error'),
+    });
   }
-
-  const pool = await getPool();
-  const [rows] = await pool.query(
-    `SELECT u.*, r.kode_role, r.nama_role
-     FROM users u
-     JOIN roles r ON u.id_role = r.id_role
-     WHERE u.email = ? AND u.removed = 0 LIMIT 1`,
-    [email.trim().toLowerCase()]
-  );
-
-  if (rows.length === 0) {
-    return res.status(404).json({ success: false, result: null, message: 'Akun tidak ditemukan.' });
-  }
-
-  const user = rows[0];
-  if (!user.enabled || user.status !== 'Aktif') {
-    return res.status(403).json({ success: false, result: null, message: 'Akun dinonaktifkan.' });
-  }
-
-  const isMatch = bcrypt.compareSync(password, user.password_hash);
-  if (!isMatch) {
-    return res.status(403).json({ success: false, result: null, message: 'Kata sandi salah.' });
-  }
-
-  const sessionKey = crypto.randomBytes(32).toString('hex');
-  const token = jwt.sign(
-    { id: user.id_user, role: user.kode_role, sk: sessionKey.slice(0, 16) },
-    process.env.JWT_SECRET || 'sim_aset_secret',
-    { expiresIn: req.body.remember ? '365d' : '24h' }
-  );
-
-  await logActivity(user.id_user, `Login Sistem (${user.nama_role})`, req);
-
-  return res.status(200).json({
-    success: true,
-    result: {
-      _id: user.id_user,
-      name: user.nama,
-      surname: '',
-      role: user.kode_role,
-      roleName: user.nama_role,
-      email: user.email,
-      photo: user.photo,
-      token,
-      sessionKey,
-      maxAge: req.body.remember ? 365 : null,
-    },
-    message: 'Berhasil masuk ke SIM-ASET BID TIK POLDA DIY',
-  });
 }
 
 async function logoutHandler(req, res) {
