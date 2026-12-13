@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Button, Card, Col, Collapse, Row, Statistic, Table, Tabs, Tag, Space, message, Divider } from 'antd';
-import { PlayCircleOutlined, RadarChartOutlined, SyncOutlined, BulbOutlined, DatabaseOutlined, DesktopOutlined } from '@ant-design/icons';
+import { useEffect, useMemo, useState } from 'react';
+import { Button, Card, Col, Collapse, Input, Row, Select, Statistic, Steps, Table, Tabs, Tag, Space, message, Divider } from 'antd';
+import { PlayCircleOutlined, RadarChartOutlined, SyncOutlined, BulbOutlined, DatabaseOutlined, DesktopOutlined, DeploymentUnitOutlined, SearchOutlined } from '@ant-design/icons';
 import TrainingModelTab from './TrainingModelTab';
 import {
   ResponsiveContainer,
@@ -75,6 +75,8 @@ export default function KMeansAnalyticsPage() {
   const [loading, setLoading] = useState(false);
   const [running, setRunning] = useState(false);
   const [interpretOpen, setInterpretOpen] = useState(false);
+  const [pipelineSearch, setPipelineSearch] = useState('');
+  const [pipelineCluster, setPipelineCluster] = useState('ALL');
   const [data, setData] = useState(PREVIEW_RESULT);
 
   const loadLatest = async () => {
@@ -228,6 +230,139 @@ export default function KMeansAnalyticsPage() {
     },
   ];
 
+  const calcEuclid = (item, c) => {
+    const dx1 = Number(item.x1 || 0) - Number(c?.centroid_frekuensi || 0);
+    const dx2 = Number(item.x2 || 0) - Number(c?.centroid_biaya_servis || 0);
+    const dx3 = Number(item.x3 || 0) - Number(c?.centroid_durasi_pinjam || 0);
+    return Math.sqrt(dx1 * dx1 + dx2 * dx2 + dx3 * dx3);
+  };
+
+  const pipelineRows = useMemo(() => {
+    const q = pipelineSearch.trim().toLowerCase();
+    return (data.items || [])
+      .map((item) => {
+        const dNormal = calcEuclid(item, centroidNormal);
+        const dWaspada = calcEuclid(item, centroidWaspada);
+        const dAnomali = calcEuclid(item, centroidAnomali);
+        const minDist = Math.min(dNormal, dWaspada, dAnomali);
+        return {
+          ...item,
+          d_normal: dNormal,
+          d_waspada: dWaspada,
+          d_anomali: dAnomali,
+          min_dist: minDist,
+        };
+      })
+      .filter((item) => {
+        if (pipelineCluster !== 'ALL' && item.klaster !== pipelineCluster) return false;
+        if (q) {
+          const hay = `${item.kode_bmn || ''} ${item.nama_perangkat || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+  }, [data.items, centroidNormal, centroidWaspada, centroidAnomali, pipelineSearch, pipelineCluster]);
+
+  const pipelineColumns = [
+    {
+      title: 'Identitas Aset BMN',
+      children: [
+        { title: 'Kode BMN', dataIndex: 'kode_bmn', key: 'p_kode', width: 115 },
+        { title: 'Nama Perangkat', dataIndex: 'nama_perangkat', key: 'p_nama', width: 200 },
+      ],
+    },
+    {
+      title: '1. Data Mentah (Ekstraksi SQL)',
+      children: [
+        {
+          title: 'X1 Raw (Servis)',
+          dataIndex: 'frekuensi_servis',
+          key: 'p_x1_raw',
+          render: (v) => `${Number(v || 0)}x`,
+        },
+        {
+          title: 'X2 Raw (Biaya / Nilai Buku)',
+          key: 'p_x2_raw',
+          render: (_, r) => (
+            <div>
+              <div style={{ fontWeight: 600 }}>{Number(r.rasio_persen || 0).toFixed(1)}%</div>
+              <div style={{ fontSize: 11, color: '#64748b' }}>
+                Rp {Number(r.total_biaya_rp || 0).toLocaleString('id-ID')} / Rp{' '}
+                {Number(r.nilai_buku_rp || 0).toLocaleString('id-ID')}
+              </div>
+            </div>
+          ),
+        },
+        {
+          title: 'X3 Raw (Durasi)',
+          dataIndex: 'durasi_hari',
+          key: 'p_x3_raw',
+          render: (v) => `${Number(v || 0)} hr`,
+        },
+      ],
+    },
+    {
+      title: '2. Normalisasi Min-Max [0, 1]',
+      children: [
+        { title: 'X1 Norm', dataIndex: 'x1', key: 'p_x1', render: (v) => Number(v || 0).toFixed(3) },
+        { title: 'X2 Norm', dataIndex: 'x2', key: 'p_x2', render: (v) => Number(v || 0).toFixed(3) },
+        { title: 'X3 Norm', dataIndex: 'x3', key: 'p_x3', render: (v) => Number(v || 0).toFixed(3) },
+      ],
+    },
+    {
+      title: '3. Jarak Euclidean ke 3 Centroid',
+      children: [
+        {
+          title: 'd(Normal)',
+          dataIndex: 'd_normal',
+          key: 'p_dn',
+          render: (v, r) => (
+            <span style={v === r.min_dist ? { fontWeight: 700, color: '#389e0d' } : { color: '#64748b' }}>
+              {Number(v).toFixed(4)}
+            </span>
+          ),
+        },
+        {
+          title: 'd(Waspada)',
+          dataIndex: 'd_waspada',
+          key: 'p_dw',
+          render: (v, r) => (
+            <span style={v === r.min_dist ? { fontWeight: 700, color: '#d48806' } : { color: '#64748b' }}>
+              {Number(v).toFixed(4)}
+            </span>
+          ),
+        },
+        {
+          title: 'd(Anomali)',
+          dataIndex: 'd_anomali',
+          key: 'p_da',
+          render: (v, r) => (
+            <span style={v === r.min_dist ? { fontWeight: 700, color: '#cf1322' } : { color: '#64748b' }}>
+              {Number(v).toFixed(4)}
+            </span>
+          ),
+        },
+      ],
+    },
+    {
+      title: '4. Output Klaster',
+      children: [
+        {
+          title: 'Klaster Terdekat',
+          dataIndex: 'klaster',
+          key: 'p_klaster',
+          render: (k) => <Tag color={clusterColor[k] || 'default'}>{k}</Tag>,
+        },
+        {
+          title: 'Risiko',
+          dataIndex: 'risiko',
+          key: 'p_risiko',
+          render: (v) => <strong>{Number(v || 0).toFixed(1)}%</strong>,
+        },
+      ],
+    },
+  ];
+
   return (
     <div style={{ padding: '20px' }}>
       <Row gutter={[16, 16]} align="middle" justify="space-between" style={{ marginBottom: 16 }}>
@@ -255,14 +390,15 @@ export default function KMeansAnalyticsPage() {
       </Row>
 
       <Tabs
+        type="card"
         defaultActiveKey="realtime"
-        size="large"
+        size="middle"
         items={[
           {
             key: 'realtime',
             label: (
               <span>
-                <DesktopOutlined /> Deteksi Aset Operasional Real-Time ({data.items.length} Unit BMN)
+                <DesktopOutlined /> Deteksi Aset ({data.items.length} Unit BMN)
               </span>
             ),
             children: (
@@ -542,7 +678,7 @@ export default function KMeansAnalyticsPage() {
             key: 'training',
             label: (
               <span>
-                <DatabaseOutlined /> Visualisasi Model Pelatihan ({(data.training_count || 10000).toLocaleString('id-ID')} Data Baseline)
+                <DatabaseOutlined /> Model Pelatihan ({(data.training_count || 10000).toLocaleString('id-ID')} Data)
               </span>
             ),
             children: (
@@ -552,6 +688,112 @@ export default function KMeansAnalyticsPage() {
                   <strong>{(data.training_count || 10000).toLocaleString('id-ID')} data latih dasar</strong> yang digunakan untuk melatih model K-Means agar sistem memiliki patokan skala normalisasi dan titik pusat klaster yang konsisten sebelum mendeteksi aset operasional di database.
                 </Card>
                 <TrainingModelTab modelMeta={data} />
+              </>
+            ),
+          },
+          {
+            key: 'pipeline',
+            label: (
+              <span>
+                <DeploymentUnitOutlined /> Alur Pengolahan Data
+              </span>
+            ),
+            children: (
+              <>
+                <Card
+                  title="Tahapan Pemrosesan Data (Data Pipeline)"
+                  bordered={false}
+                  className="whiteBox shadow"
+                  style={{ marginBottom: 16 }}
+                >
+                  <Steps
+                    responsive
+                    current={3}
+                    items={[
+                      {
+                        title: '1. Pengumpulan Data',
+                        description: 'Mengambil data aset, riwayat servis, biaya perbaikan, dan lama peminjaman.',
+                      },
+                      {
+                        title: '2. Penyeragaman Skala',
+                        description: 'Mengubah seluruh angka ke rentang 0 sampai 1 agar seimbang saat dibandingkan.',
+                      },
+                      {
+                        title: '3. Hitung Jarak Klaster',
+                        description: 'Mengukur kedekatan tiap aset ke pusat kelompok Normal, Waspada, dan Anomali.',
+                      },
+                      {
+                        title: '4. Penentuan Status',
+                        description: 'Memilih kelompok terdekat dan mengirim peringatan dini jika aset berisiko.',
+                      },
+                    ]}
+                  />
+                  <Divider style={{ margin: '14px 0' }} />
+                  <Row gutter={[12, 12]}>
+                    <Col xs={24} md={8}>
+                      <Card size="small" style={{ borderColor: '#389e0d', background: '#389e0d', color: '#ffffff' }}>
+                        <strong>Centroid Normal (C1):</strong>{' '}
+                        ({Number(centroidNormal.centroid_frekuensi || 0).toFixed(3)},{' '}
+                        {Number(centroidNormal.centroid_biaya_servis || 0).toFixed(3)},{' '}
+                        {Number(centroidNormal.centroid_durasi_pinjam || 0).toFixed(3)})
+                      </Card>
+                    </Col>
+                    <Col xs={24} md={8}>
+                      <Card size="small" style={{ borderColor: '#d48806', background: '#d48806', color: '#ffffff' }}>
+                        <strong>Centroid Waspada (C2):</strong>{' '}
+                        ({Number(centroidWaspada.centroid_frekuensi || 0).toFixed(3)},{' '}
+                        {Number(centroidWaspada.centroid_biaya_servis || 0).toFixed(3)},{' '}
+                        {Number(centroidWaspada.centroid_durasi_pinjam || 0).toFixed(3)})
+                      </Card>
+                    </Col>
+                    <Col xs={24} md={8}>
+                      <Card size="small" style={{ borderColor: '#cf1322', background: '#cf1322', color: '#ffffff' }}>
+                        <strong>Centroid Anomali (C3):</strong>{' '}
+                        ({Number(centroidAnomali.centroid_frekuensi || 0).toFixed(3)},{' '}
+                        {Number(centroidAnomali.centroid_biaya_servis || 0).toFixed(3)},{' '}
+                        {Number(centroidAnomali.centroid_durasi_pinjam || 0).toFixed(3)})
+                      </Card>
+                    </Col>
+                  </Row>
+                </Card>
+
+                <Card
+                  title={`Rincian Transformasi Data per Aset (${pipelineRows.length} Unit)`}
+                  bordered={false}
+                  className="whiteBox shadow"
+                >
+                  <Space wrap style={{ marginBottom: 14 }}>
+                    <Input
+                      allowClear
+                      prefix={<SearchOutlined style={{ color: '#8c8c8c' }} />}
+                      placeholder="Cari Kode BMN atau nama perangkat..."
+                      value={pipelineSearch}
+                      onChange={(e) => setPipelineSearch(e.target.value)}
+                      style={{ width: 270 }}
+                    />
+                    <Select
+                      value={pipelineCluster}
+                      onChange={setPipelineCluster}
+                      style={{ minWidth: 210 }}
+                      options={[
+                        { value: 'ALL', label: 'Semua Klaster' },
+                        { value: 'Normal', label: 'Normal' },
+                        { value: 'Waspada', label: 'Waspada' },
+                        { value: 'Anomali / Indikasi Fraud', label: 'Anomali / Indikasi Fraud' },
+                      ]}
+                    />
+                  </Space>
+                  <Table
+                    rowKey="id"
+                    bordered
+                    size="small"
+                    scroll={{ x: 1200 }}
+                    columns={pipelineColumns}
+                    dataSource={pipelineRows}
+                    loading={loading}
+                    pagination={{ pageSize: 10 }}
+                  />
+                </Card>
               </>
             ),
           },
