@@ -57,7 +57,15 @@ const fields = {
     displayLabels: ['kode_satker', 'nama_satker'],
     outputValue: 'nama_satker',
     placeholder: 'Pilih Satuan Kerja dari database...',
-    color: '#1d39c4',
+    badgeColorFn: (val) => {
+      const s = String(val || '').toLowerCase();
+      if (s.includes('tekkom')) return '#0958d9';
+      if (s.includes('tekinfo')) return '#08979c';
+      if (s.includes('lalu lintas') || s.includes('lantas')) return '#531dab';
+      if (s.includes('subbagrenmin') || s.includes('renmin')) return '#389e0d';
+      if (s.includes('reskrim') || s.includes('intel')) return '#d48806';
+      return '#1d39c4';
+    },
   },
   telepon: { type: 'phone', label: 'No. HP / WA' },
 };
