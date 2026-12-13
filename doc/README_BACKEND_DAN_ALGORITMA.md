@@ -10,7 +10,7 @@ Dokumen ini berisi spesifikasi lengkap **Backend Architecture (Node.js + Express
 React + Ant Design (Frontend :3000)
         │  RESTful API (JSON + JWT Bearer)
         ▼
-Node.js + Express.js (Backend API :5000)
+Node.js + Express.js (Backend API :8888)
    ├── Auth & RBAC Middleware (JWT + Bcrypt + 5 Role Guards)
    ├── Audit Trail Logger (log_aktivitas_sistem)
    ├── Depreciation & Feature Extractor Service
@@ -209,7 +209,33 @@ exports.executeKMeansEngine = (idAnalisis) => new Promise((resolve, reject) => {
 
 ---
 
-## 5. Menjalankan Proyek Secara Lokal (Laragon + Node.js + Python)
+## 5. Referensi Artefak Dataset & Model Terlatih (`backend/python_engine/`)
+
+Seluruh artefak data latih, bundel model `.pkl`, dan data aset operasional ter-masking disertakan langsung di dalam `backend/python_engine/` sebagai referensi pengujian matematis dan validasi silang:
+
+1. **`dataset_latih_10k.csv` (10.000 Sampel Baseline Historis):**
+   - Query pelatihan pada `kmeansOrchestrator.js` (`SELECT frekuensi_servis AS x1, rasio_biaya_buku AS x2, durasi_sirkulasi_hari AS x3 FROM dataset_latih_kmeans`) dan `kmeans_fraud.py` (`features = ["x1", "x2", "x3"]`) **hanya membaca 3 fitur numerik murni tanpa label** (*100% Unsupervised Learning*).
+   - Kolom `label_referensi` dan `skenario_pola` di dalam file CSV semata-mata berfungsi sebagai dokumentasi skenario generator dataset untuk audit manusia dan tidak pernah dimasukkan ke `kmeans.fit()`.
+   - Menetapkan batas skala `MinMaxScaler` (`X1: 0..4`, `X2: 0..3,1`, `X3: 0..85`), titik siku optimal `K = 3` (`SSE = 326,6439`), dan `Silhouette Coefficient = 0,5841` (*Strong Structure* > `0,50`).
+
+2. **`kmeans_model.pkl` (Bundel Model Terlatih `joblib`):**
+   - Menyimpan dictionary Python ter-serialisasi yang berisi objek `scaler` (`MinMaxScaler`), objek `kmeans` (`KMeans(n_clusters=3, init="k-means++", n_init=10, random_state=42)`), urutan jarak origin (`order`, `risk_map`), riwayat kurva `elbow` (`K=1..8`), serta koordinat 3 *Centroid* final (presisi 6 desimal):
+     - **Centroid 1 (`Normal`):** `[0.131725, 0.014733, 0.094708]` (populasi latih: `6.413` sampel / `64,1%`)
+     - **Centroid 2 (`Waspada`):** `[0.360811, 0.348427, 0.292973]` (populasi latih: `2.221` sampel / `22,2%`)
+     - **Centroid 3 (`Anomali / Indikasi Fraud`):** `[0.791514, 0.801789, 0.678403]` (populasi latih: `1.366` sampel / `13,7%`)
+   - Tervalidasi silang **100,0% identik** dengan **IBM SPSS Statistics** (`10.000 / 10.000` *Crosstabs* cocok tanpa deviasi, rata-rata jarak Euclidean `0,1694033` vs `0,1694034`, uji ANOVA `Sig. 0,000`).
+
+3. **`aset_tik_polda_diy_225_unit.csv` & `dataset_uji_polda_diy_225.csv` (225 Unit Aset Operasional Ter-masking):**
+   - `aset_tik_polda_diy_225_unit.csv` memuat master inventaris 225 unit Barang Milik Negara pada BID TIK Polda D.I. Yogyakarta dengan nomor seri pabrikan yang telah disamarkan (`SN-MASK-*`) sesuai UU No. 14 Tahun 2008 Pasal 17 dan nilai perolehan berbasis referensi harga wajar e-Katalog LKPP (`222` unit Baik, `3` unit Rusak Ringan dalam servis).
+   - `dataset_uji_polda_diy_225.csv` memuat hasil ekstraksi fitur `X1, X2, X3` dari basis data MySQL (`aset_tik`, `pemeliharaan_aset`, `sirkulasi_peminjaman`) dalam format 13 kolom yang identik dengan `dataset_latih_10k.csv`.
+   - Hasil pemetaan terhadap `kmeans_model.pkl`: **220 unit Normal (`97,78%`)**, **2 unit Waspada (`0,89%`)**, dan **3 unit Anomali / Indikasi Fraud (`1,33%`)**.
+
+> **Kebijakan Pembatasan Penyebarluasan & Pertanggungjawaban Data:**
+> Seluruh artefak dataset dan model terlatih di dalam `backend/python_engine/` disusun secara sah melalui prosedur penyamaran data (*Data Masking* sesuai UU No. 14 Tahun 2008 Pasal 17) dan **dapat dipertanggungjawabkan secara akademik, teknis, maupun hukum** khusus untuk verifikasi pengujian penelitian pada **BID TIK Polda D.I. Yogyakarta**. Pihak ketiga **dilarang keras menggandakan, menyebarluaskan kembali (*redistribute*), memperjualbelikan, atau menyalahgunakan** artefak dataset di luar lingkup evaluasi akademik yang sah tanpa izin tertulis dari penulis dan instansi terkait.
+
+---
+
+## 6. Menjalankan Proyek Secara Lokal (Laragon + Node.js + Python)
 1. Nyalakan **Laragon** → Start **MySQL** (port `3306`), import `database/schema_21_tables.sql` via Tabularis / HeidiSQL / CLI.
 2. Backend:
    ```bash

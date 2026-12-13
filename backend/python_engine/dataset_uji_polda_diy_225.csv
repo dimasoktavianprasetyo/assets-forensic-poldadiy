@@ -1,0 +1,226 @@
+kode_sampel,kategori_perangkat,kode_skenario,skenario_pola,nilai_perolehan,nilai_buku,x1_frekuensi_servis,total_biaya_servis,x2_rasio_biaya_buku,x3_durasi_sirkulasi_hari,status_qc_dominan,ketepatan_kembali,label_referensi
+3100102001-NUP1,Komputer & Laptop Dinas,N-RIIL,Normal - Data Uji Aset BMN (Display 55 Hawkeye),23000000,12248933,1,1200000,0.0980,0,Lolos QC,Tidak Dipinjam,Normal
+3100102004-NUP2,Perangkat Jaringan & Komunikasi,F-RIIL,Anomali / Indikasi Fraud - Data Uji Aset BMN (Access Switch Outdoor),2875000,1531117,2,11700000,7.6406,35,Lolos QC,Tepat Waktu,Anomali / Indikasi Fraud
+3100102008-NUP3,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 1100),7550000,4020845,0,0,0.0000,22,Tidak Ada Servis,Terlambat,Normal
+3100201001-NUP1,Perangkat Radio HT & Alkom,W-RIIL,Waspada - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,2,10300000,0.6819,9,Menunggu QC,Dipinjam,Waspada
+3100201001-NUP2,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP3,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP4,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP5,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP6,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP7,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP8,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP9,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP10,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP11,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP12,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP13,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP14,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP15,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP16,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP17,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP18,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP19,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP20,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP21,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP22,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP23,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP24,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP25,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP26,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP27,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP28,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP29,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP30,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP31,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP32,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP33,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP34,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP35,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP36,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP37,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP38,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP39,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP40,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP41,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP42,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP43,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP44,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP45,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP46,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP47,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP48,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP49,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201001-NUP50,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Sucad Portable Radio APX1000i),24125000,15103452,0,0,0.0000,9,Tidak Ada Servis,Dipinjam,Normal
+3100201002-NUP1,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP2,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP3,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP4,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP5,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP6,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP7,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP8,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP9,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP10,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP11,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP12,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP13,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP14,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201002-NUP15,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Power Supply Fixed Station 230 VAC),3000000,1878150,0,0,0.0000,42,Tidak Ada Servis,Terlambat,Normal
+3100201003-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omni 10dB 800 MHz),1000000,626050,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201003-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omni 10dB 800 MHz),1000000,626050,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201003-NUP3,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omni 10dB 800 MHz),1000000,626050,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201003-NUP4,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omni 10dB 800 MHz),1000000,626050,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201003-NUP5,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omni 10dB 800 MHz),1000000,626050,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201003-NUP6,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omni 10dB 800 MHz),1000000,626050,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201003-NUP7,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omni 10dB 800 MHz),1000000,626050,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201003-NUP8,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omni 10dB 800 MHz),1000000,626050,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201003-NUP9,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omni 10dB 800 MHz),1000000,626050,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201003-NUP10,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omni 10dB 800 MHz),1000000,626050,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP3,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP4,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP5,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP6,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP7,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP8,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP9,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP10,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP11,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP12,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP13,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP14,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201004-NUP15,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Yagi 9dB 800 MHz),325000,203466,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201005-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Rx Multicoupler & Top Tower Amplifier),6250000,3912811,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201006-NUP1,Perangkat Jaringan & Komunikasi,W-RIIL,Waspada - Data Uji Aset BMN (Duplexer 800 MHz),8850000,5540541,1,8900000,1.6062,0,Menunggu QC,Tidak Dipinjam,Waspada
+3100201006-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Duplexer 800 MHz),8850000,5540541,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201006-NUP3,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Duplexer 800 MHz),8850000,5540541,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201006-NUP4,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Duplexer 800 MHz),8850000,5540541,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201006-NUP5,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Duplexer 800 MHz),8850000,5540541,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201007-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omnidirectional 4dB 806-866MHz),270000,169033,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201007-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omnidirectional 4dB 806-866MHz),270000,169033,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201007-NUP3,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omnidirectional 4dB 806-866MHz),270000,169033,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201007-NUP4,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omnidirectional 4dB 806-866MHz),270000,169033,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201007-NUP5,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Antenna Omnidirectional 4dB 806-866MHz),270000,169033,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201008-NUP1,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Multi Charger Digital Portable Radio/HT),6500000,3461655,0,0,0.0000,6,Tidak Ada Servis,Tepat Waktu,Normal
+3100201008-NUP2,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Multi Charger Digital Portable Radio/HT),6500000,3461655,0,0,0.0000,6,Tidak Ada Servis,Tepat Waktu,Normal
+3100201008-NUP3,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Multi Charger Digital Portable Radio/HT),6500000,3461655,0,0,0.0000,6,Tidak Ada Servis,Tepat Waktu,Normal
+3100201008-NUP4,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Multi Charger Digital Portable Radio/HT),6500000,3461655,0,0,0.0000,6,Tidak Ada Servis,Tepat Waktu,Normal
+3100201008-NUP5,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Multi Charger Digital Portable Radio/HT),6500000,3461655,0,0,0.0000,6,Tidak Ada Servis,Tepat Waktu,Normal
+3100201008-NUP6,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Multi Charger Digital Portable Radio/HT),6500000,3461655,0,0,0.0000,6,Tidak Ada Servis,Tepat Waktu,Normal
+3100201008-NUP7,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Multi Charger Digital Portable Radio/HT),6500000,3461655,0,0,0.0000,6,Tidak Ada Servis,Tepat Waktu,Normal
+3100201008-NUP8,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Multi Charger Digital Portable Radio/HT),6500000,3461655,0,0,0.0000,6,Tidak Ada Servis,Tepat Waktu,Normal
+3100201008-NUP9,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Multi Charger Digital Portable Radio/HT),6500000,3461655,0,0,0.0000,6,Tidak Ada Servis,Tepat Waktu,Normal
+3100201008-NUP10,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Multi Charger Digital Portable Radio/HT),6500000,3461655,0,0,0.0000,6,Tidak Ada Servis,Tepat Waktu,Normal
+3100102001-NUP2,Komputer & Laptop Dinas,N-RIIL,Normal - Data Uji Aset BMN (Display 55 Hawkeye),23000000,12248933,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102001-NUP3,Komputer & Laptop Dinas,N-RIIL,Normal - Data Uji Aset BMN (Display 55 Hawkeye),23000000,12248933,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102001-NUP4,Komputer & Laptop Dinas,N-RIIL,Normal - Data Uji Aset BMN (Display 55 Hawkeye),23000000,12248933,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102001-NUP5,Komputer & Laptop Dinas,N-RIIL,Normal - Data Uji Aset BMN (Display 55 Hawkeye),23000000,12248933,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102001-NUP6,Komputer & Laptop Dinas,N-RIIL,Normal - Data Uji Aset BMN (Display 55 Hawkeye),23000000,12248933,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102001-NUP7,Komputer & Laptop Dinas,N-RIIL,Normal - Data Uji Aset BMN (Display 55 Hawkeye),23000000,12248933,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102001-NUP8,Komputer & Laptop Dinas,N-RIIL,Normal - Data Uji Aset BMN (Display 55 Hawkeye),23000000,12248933,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102001-NUP9,Komputer & Laptop Dinas,N-RIIL,Normal - Data Uji Aset BMN (Display 55 Hawkeye),23000000,12248933,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102001-NUP10,Komputer & Laptop Dinas,N-RIIL,Normal - Data Uji Aset BMN (Display 55 Hawkeye),23000000,12248933,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201009-NUP1,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Watt Power Meter),7750000,4851886,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201009-NUP2,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Watt Power Meter),7750000,4851886,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201009-NUP3,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Watt Power Meter),7750000,4851886,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102002-NUP1,Perangkat Pengolah Data & Server,F-RIIL,Anomali / Indikasi Fraud - Data Uji Aset BMN (CCTV Outdoor PTZ Camera),10275000,5472078,2,16800000,3.0698,52,Lolos QC,Tepat Waktu,Anomali / Indikasi Fraud
+3100102002-NUP2,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor PTZ Camera),10275000,5472078,0,0,0.0000,52,Tidak Ada Servis,Tepat Waktu,Normal
+3100102002-NUP3,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor PTZ Camera),10275000,5472078,0,0,0.0000,52,Tidak Ada Servis,Tepat Waktu,Normal
+3100102002-NUP4,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor PTZ Camera),10275000,5472078,0,0,0.0000,52,Tidak Ada Servis,Tepat Waktu,Normal
+3100102002-NUP5,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor PTZ Camera),10275000,5472078,0,0,0.0000,52,Tidak Ada Servis,Tepat Waktu,Normal
+3100102002-NUP6,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor PTZ Camera),10275000,5472078,0,0,0.0000,52,Tidak Ada Servis,Tepat Waktu,Normal
+3100102002-NUP7,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor PTZ Camera),10275000,5472078,0,0,0.0000,52,Tidak Ada Servis,Tepat Waktu,Normal
+3100102002-NUP8,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor PTZ Camera),10275000,5472078,0,0,0.0000,52,Tidak Ada Servis,Tepat Waktu,Normal
+3100102002-NUP9,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor PTZ Camera),10275000,5472078,0,0,0.0000,52,Tidak Ada Servis,Tepat Waktu,Normal
+3100102002-NUP10,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor PTZ Camera),10275000,5472078,0,0,0.0000,52,Tidak Ada Servis,Tepat Waktu,Normal
+3100102003-NUP1,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor Bullet Camera),2350000,1251521,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102003-NUP2,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor Bullet Camera),2350000,1251521,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102003-NUP3,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor Bullet Camera),2350000,1251521,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102003-NUP4,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor Bullet Camera),2350000,1251521,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102003-NUP5,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor Bullet Camera),2350000,1251521,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102003-NUP6,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor Bullet Camera),2350000,1251521,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102003-NUP7,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor Bullet Camera),2350000,1251521,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102003-NUP8,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor Bullet Camera),2350000,1251521,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102003-NUP9,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor Bullet Camera),2350000,1251521,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102003-NUP10,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (CCTV Outdoor Bullet Camera),2350000,1251521,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102004-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Access Switch Outdoor),2875000,1531117,0,0,0.0000,35,Tidak Ada Servis,Tepat Waktu,Normal
+3100102004-NUP3,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Access Switch Outdoor),2875000,1531117,0,0,0.0000,35,Tidak Ada Servis,Tepat Waktu,Normal
+3100102004-NUP4,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Access Switch Outdoor),2875000,1531117,0,0,0.0000,35,Tidak Ada Servis,Tepat Waktu,Normal
+3100102004-NUP5,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Access Switch Outdoor),2875000,1531117,0,0,0.0000,35,Tidak Ada Servis,Tepat Waktu,Normal
+3100102005-NUP1,Perangkat Pengolah Data & Server,F-RIIL,Anomali / Indikasi Fraud - Data Uji Aset BMN (Network Video Recorder (NVR)),11650000,6204351,3,11200000,1.8050,64,Servis Ulang,Tepat Waktu,Anomali / Indikasi Fraud
+3100102005-NUP2,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Network Video Recorder (NVR)),11650000,6204351,0,0,0.0000,64,Tidak Ada Servis,Tepat Waktu,Normal
+3100102005-NUP3,Perangkat Pengolah Data & Server,N-RIIL,Normal - Data Uji Aset BMN (Network Video Recorder (NVR)),11650000,6204351,0,0,0.0000,64,Tidak Ada Servis,Tepat Waktu,Normal
+3100102006-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Zone Controller Server Appliance),14500000,9077723,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102006-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Zone Controller Server Appliance),14500000,9077723,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100301001-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Digital Multimeter),275000,146455,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100301001-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Digital Multimeter),275000,146455,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100301002-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Toolkit Set with Aluminium Case),775000,412736,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100301002-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Toolkit Set with Aluminium Case),775000,412736,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102007-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (GPS Navigation Garmin 5),5450000,2902465,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102007-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (GPS Navigation Garmin 5),5450000,2902465,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102007-NUP3,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (GPS Navigation Garmin 5),5450000,2902465,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102007-NUP4,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (GPS Navigation Garmin 5),5450000,2902465,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102007-NUP5,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (GPS Navigation Garmin 5),5450000,2902465,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102008-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 1100),7550000,4020845,0,0,0.0000,22,Tidak Ada Servis,Terlambat,Normal
+3100102008-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 1100),7550000,4020845,0,0,0.0000,22,Tidak Ada Servis,Terlambat,Normal
+3100102008-NUP4,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 1100),7550000,4020845,0,0,0.0000,22,Tidak Ada Servis,Terlambat,Normal
+3100102008-NUP5,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 1100),7550000,4020845,0,0,0.0000,22,Tidak Ada Servis,Terlambat,Normal
+3100102008-NUP6,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 1100),7550000,4020845,0,0,0.0000,22,Tidak Ada Servis,Terlambat,Normal
+3100102008-NUP7,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 1100),7550000,4020845,0,0,0.0000,22,Tidak Ada Servis,Terlambat,Normal
+3100102008-NUP8,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 1100),7550000,4020845,0,0,0.0000,22,Tidak Ada Servis,Terlambat,Normal
+3100102008-NUP9,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 1100),7550000,4020845,0,0,0.0000,22,Tidak Ada Servis,Terlambat,Normal
+3100102008-NUP10,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 1100),7550000,4020845,0,0,0.0000,22,Tidak Ada Servis,Terlambat,Normal
+3100102008-NUP11,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 1100),7550000,4020845,0,0,0.0000,22,Tidak Ada Servis,Terlambat,Normal
+3100102009-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP3,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP4,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP5,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP6,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP7,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP8,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP9,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP10,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP11,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP12,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP13,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP14,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP15,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102009-NUP16,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Router Board 450),3235000,1722839,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100301003-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Full Body Harness),840000,447352,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100301003-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Full Body Harness),840000,447352,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100301003-NUP3,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Full Body Harness),840000,447352,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100301003-NUP4,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Full Body Harness),840000,447352,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100301003-NUP5,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Full Body Harness),840000,447352,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202001-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (UPS 18KVA & Battery Bank),97500000,61039859,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202002-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (UPS 3KVA for RBS Trunking & Dispatch Console),10850000,6792641,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201010-NUP1,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Interface Radio Link),850000,532142,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100201010-NUP2,Perangkat Radio HT & Alkom,N-RIIL,Normal - Data Uji Aset BMN (Interface Radio Link),850000,532142,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP3,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP4,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP5,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP6,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP7,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP8,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP9,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP10,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP11,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP12,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP13,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP14,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP15,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP16,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP17,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP18,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP19,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202003-NUP20,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Battery Backup Repeater 12V/100AH),2000000,1065125,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202004-NUP1,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Electricity Protection 5 KVA),3250000,2034662,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202004-NUP2,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Electricity Protection 5 KVA),3250000,2034662,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202004-NUP3,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Electricity Protection 5 KVA),3250000,2034662,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202004-NUP4,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Electricity Protection 5 KVA),3250000,2034662,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100202004-NUP5,Perangkat Jaringan & Komunikasi,N-RIIL,Normal - Data Uji Aset BMN (Electricity Protection 5 KVA),3250000,2034662,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal
+3100102010-NUP1,Komputer & Laptop Dinas,N-RIIL,Normal - Data Uji Aset BMN (Laptop for Monitoring Display),12500000,6657029,0,0,0.0000,0,Tidak Ada Servis,Tidak Dipinjam,Normal

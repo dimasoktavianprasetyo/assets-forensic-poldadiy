@@ -36,3 +36,9 @@ build/
 # Python cache
 __pycache__/
 *.py[cod]
+
+# Machine Learning Reference Artifacts (Explicitly Tracked)
+!backend/python_engine/kmeans_model.pkl
+!backend/python_engine/dataset_latih_10k.csv
+!backend/python_engine/dataset_uji_polda_diy_225.csv
+!backend/python_engine/aset_tik_polda_diy_225_unit.csv

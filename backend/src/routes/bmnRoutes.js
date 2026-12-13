@@ -1311,6 +1311,96 @@ router.get('/notifications', requireAuth, async (req, res) => {
   }
 });
 
+// Indonesian Neural/Web TTS Proxy (untuk narasi Video Edukasi K-Means)
+const TTS_CACHE = new Map();
+
+function splitTtsChunks(text, maxLen = 185) {
+  const sentences = text
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(/(?<=[.!?;])\s+/);
+  const chunks = [];
+
+  const pushClauseAware = (segment) => {
+    if (segment.length <= maxLen) {
+      chunks.push(segment);
+      return;
+    }
+    // Pecah berdasarkan koma terlebih dahulu agar intonasi jeda terdengar alami
+    const clauses = segment.split(/(?<=,)\s+/);
+    let cur = '';
+    for (const cl of clauses) {
+      if (cl.length > maxLen) {
+        if (cur) {
+          chunks.push(cur.trim());
+          cur = '';
+        }
+        for (const w of cl.split(/\s+/)) {
+          if ((cur + ' ' + w).trim().length > maxLen) {
+            if (cur) chunks.push(cur.trim());
+            cur = w;
+          } else {
+            cur = (cur + ' ' + w).trim();
+          }
+        }
+      } else if ((cur + ' ' + cl).trim().length > maxLen) {
+        if (cur) chunks.push(cur.trim());
+        cur = cl;
+      } else {
+        cur = (cur + ' ' + cl).trim();
+      }
+    }
+    if (cur) chunks.push(cur.trim());
+  };
+
+  let buf = '';
+  for (const s of sentences) {
+    if (!s) continue;
+    if ((buf + ' ' + s).trim().length <= maxLen) {
+      buf = (buf + ' ' + s).trim();
+    } else {
+      if (buf) pushClauseAware(buf);
+      buf = '';
+      if (s.length <= maxLen) {
+        buf = s;
+      } else {
+        pushClauseAware(s);
+      }
+    }
+  }
+  if (buf) pushClauseAware(buf);
+  return chunks;
+}
+
+router.get('/tts', async (req, res) => {
+  try {
+    const text = String(req.query.q || '').trim();
+    if (!text) return res.status(400).send('Missing q');
+    if (TTS_CACHE.has(text)) {
+      res.setHeader('Content-Type', 'audio/mpeg');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      return res.send(TTS_CACHE.get(text));
+    }
+
+    const chunks = splitTtsChunks(text, 185);
+    const bufs = [];
+    for (const chunk of chunks) {
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=id&client=tw-ob&q=${encodeURIComponent(chunk)}`;
+      const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+      if (!r.ok) throw new Error(`TTS upstream ${r.status}`);
+      const ab = await r.arrayBuffer();
+      bufs.push(Buffer.from(ab));
+    }
+    const merged = Buffer.concat(bufs);
+    if (TTS_CACHE.size < 120) TTS_CACHE.set(text, merged);
+    res.setHeader('Content-Type', 'audio/mpeg');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    return res.send(merged);
+  } catch (err) {
+    return res.status(502).json({ success: false, message: err.message });
+  }
+});
+
 // Generic CRUD Routes untuk semua entitas PRD
 const guardEntity = (req, res, next) => {
   if (req.params.entity === 'users' || crud.ENTITY_CONFIG[req.params.entity]) return next();

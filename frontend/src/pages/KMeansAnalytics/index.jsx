@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Button, Card, Col, Collapse, Input, Row, Select, Statistic, Steps, Table, Tabs, Tag, Space, message, Divider } from 'antd';
 import { PlayCircleOutlined, RadarChartOutlined, SyncOutlined, BulbOutlined, DatabaseOutlined, DesktopOutlined, DeploymentUnitOutlined, SearchOutlined } from '@ant-design/icons';
 import TrainingModelTab from './TrainingModelTab';
+import KMeansExplainerPlayer from './KMeansExplainerPlayer';
 import {
   ResponsiveContainer,
   ScatterChart,
@@ -700,6 +701,8 @@ export default function KMeansAnalyticsPage() {
             ),
             children: (
               <>
+                <KMeansExplainerPlayer />
+
                 <Card
                   title="Tahapan Pemrosesan Data (Data Pipeline)"
                   bordered={false}

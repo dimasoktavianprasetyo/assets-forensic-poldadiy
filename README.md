@@ -29,11 +29,24 @@ Sistem ini dibangun untuk menjawab tiga kebutuhan utama pengelolaan aset TIK:
 
 ---
 
-## Sifat Repositori & Klasifikasi Data
+## Sifat Repositori, Klasifikasi Data & Kebijakan Penggunaan
 
-- **Keterbukaan Repositori (Publik):** Kode sumber proyek ini dipublikasikan secara terbuka untuk keperluan dokumentasi pengembangan sistem, referensi akademik, dan demonstrasi studi kasus rekayasa perangkat lunak.
-- **Klasifikasi Data (Non-Rahasia / Simulasi):** Seluruh data yang tersimpan dan ditampilkan di dalam repositori ini (termasuk data aset, daftar personel/NRP, nomor surat/BAST/SPK/BAR, nilai transaksi, serta dataset latih `dataset_latih_10k.csv`) **bersifat fiktif / simulasi (*dummy data*) dan tidak bersifat rahasia**. Sistem ini tidak memuat data operasional rahasia negara, data pribadi aktual, maupun kredensial produksi instansi terkait.
-- **Kepatuhan NDA (*Non-Disclosure Agreement*):** Data aset BMN yang bersifat asli dan aktual dilindungi oleh perjanjian kerahasiaan (*NDA*) instansi, sehingga **tidak dipublikasikan** maupun disertakan dalam repositori publik ini.
+- **Keterbukaan Repositori (Verifikasi Akademik):** Kode sumber proyek beserta artefak referensi pemodelan disertakan khusus untuk keperluan dokumentasi pengembangan sistem, verifikasi pengujian tugas akhir/skripsi, dan reproduktibilitas evaluasi ilmiah yang sah.
+- **Penyamaran Data (*Data Masking*) & Keabsahan yang Dapat Dipertanggungjawabkan:** Dataset operasional berjumlah 225 unit aset TIK (`aset_tik_polda_diy_225_unit.csv` dan `dataset_uji_polda_diy_225.csv`) disusun berdasarkan izin penelitian akademik pada **Bidang Teknologi Informasi dan Komunikasi (BID TIK) Polda D.I. Yogyakarta** dan telah melalui proses penyamaran nomor seri pabrikan (`SN-MASK-*`) sesuai **Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik Pasal 17** serta menggunakan referensi harga wajar **e-Katalog LKPP**. Seluruh proses ekstraksi, pemodelan, dan hasil perhitungan dalam repositori ini sah serta **dapat dipertanggungjawabkan secara akademik, teknis, maupun hukum** tanpa mengekspos rahasia operasional negara ataupun kredensial produksi instansi.
+- **Larangan Penyebarluasan Ulang (*Non-Redistribution Policy*):** Pihak mana pun di luar kepentingan penilaian dan verifikasi akademik yang sah **dilarang keras menggandakan, menyebarluaskan kembali (*redistribute*), mempublikasikan ulang di platform lain, memperjualbelikan, atau menyalahgunakan** artefak dataset maupun struktur inventaris di dalam repositori ini untuk kepentingan komersial maupun non-akademik tanpa izin tertulis dari penulis dan instansi terkait. Segala bentuk pelanggaran atau penyalahgunaan data di luar ketentuan ini menjadi tanggung jawab penuh pihak pelanggar sesuai peraturan perundang-undangan yang berlaku.
+
+---
+
+## Referensi Artefak Model & Dataset K-Means
+
+Seluruh artefak referensi pelatihan dan pengujian algoritma *K-Means Clustering* disimpan di dalam direktori `backend/python_engine/` agar dapat diaudit dan direproduksi secara langsung (termasuk validasi silang pada **IBM SPSS Statistics**):
+
+| Artefak File | Peran dalam Arsitektur K-Means | Ringkasan Spesifikasi & Metrik |
+| :--- | :--- | :--- |
+| [`backend/python_engine/dataset_latih_10k.csv`](backend/python_engine/dataset_latih_10k.csv) | **Dataset Latih Baseline (10.000 Sampel)** | Mesin `kmeans_fraud.py` hanya membaca 3 fitur numerik murni (`X1`, `X2`, `X3`) secara *Unsupervised* tanpa membaca kolom `label_referensi`. Menetapkan batas normalisasi Min-Max `[0, 1]` serta kurva *Elbow* optimal pada `K = 3` (`SSE = 326,64`; *Silhouette* `= 0,584`). |
+| [`backend/python_engine/kmeans_model.pkl`](backend/python_engine/kmeans_model.pkl) | **Bundel Model Terlatih (`joblib`)** | Menyimpan objek `MinMaxScaler`, model konvergen `KMeans(n_clusters=3)`, metrik *Elbow* (`K=1..8`), serta 3 titik pusat klaster (*Centroid*) terurut dari titik origin `(0, 0, 0)`: **Normal** `(0.131725, 0.014733, 0.094708)`, **Waspada** `(0.360811, 0.348427, 0.292973)`, dan **Anomali** `(0.791514, 0.801789, 0.678403)`. Tervalidasi **100% identik** (`10.000 / 10.000` *Crosstabs*, ANOVA `Sig. 0,000`) dengan IBM SPSS Statistics. |
+| [`backend/python_engine/aset_tik_polda_diy_225_unit.csv`](backend/python_engine/aset_tik_polda_diy_225_unit.csv) | **Master Inventaris Operasional (225 Unit BMN)** | Data master 225 unit perangkat TIK aktif dengan nomor seri ter-masking (`SN-MASK-*`), lokasi ruangan (`DIR-01` s.d. `DIR-04`), harga perolehan referensi e-Katalog LKPP, dan masa manfaat penyusutan garis lurus PMK No. 181/PMK.06/2016 (`222` unit Baik, `3` unit Rusak Ringan dalam servis). |
+| [`backend/python_engine/dataset_uji_polda_diy_225.csv`](backend/python_engine/dataset_uji_polda_diy_225.csv) | **Dataset Uji Ekstraksi Fitur (225 Unit)** | Hasil ekstraksi SQL atas 225 unit aset operasional yang digabungkan dengan riwayat pemeliharaan dan sirkulasi peminjaman dalam skema 13 kolom identik dengan `dataset_latih_10k.csv`. Menghasilkan pemetaan **220 Normal (97,78%)**, **2 Waspada (0,89%)**, dan **3 Anomali / Indikasi Fraud (1,33%)**. |
 
 ---
 
@@ -55,11 +68,13 @@ Sistem ini dibangun untuk menjawab tiga kebutuhan utama pengelolaan aset TIK:
 ```text
 assets-forensic-poldadiy/
 ├── backend/
-│   ├── python_engine/              # Engine Machine Learning K-Means (Python)
-│   │   ├── dataset_latih_10k.csv   # Dataset latih simulasi (10.000 baris)
-│   │   ├── kmeans_fraud.py         # Skrip normalisasi, training, & klasterisasi K-Means
-│   │   ├── kmeans_model.pkl        # Model K-Means terlatih
-│   │   └── requirements.txt        # Dependensi Python
+│   ├── python_engine/                          # Engine & Artefak Referensi Machine Learning K-Means
+│   │   ├── aset_tik_polda_diy_225_unit.csv     # Master inventaris 225 unit aset TIK (nomor seri ter-masking)
+│   │   ├── dataset_latih_10k.csv               # Dataset latih baseline (10.000 sampel historis)
+│   │   ├── dataset_uji_polda_diy_225.csv       # Dataset uji ekstraksi fitur 225 unit (skema identik 10k)
+│   │   ├── kmeans_fraud.py                     # Skrip normalisasi Min-Max, training, & prediksi K-Means
+│   │   ├── kmeans_model.pkl                    # Bundel model terlatih (MinMaxScaler + 3 Centroid K-Means)
+│   │   └── requirements.txt                    # Dependensi Python (numpy, pandas, scikit-learn, joblib)
 │   └── src/
 │       ├── config/                 # Konfigurasi koneksi database MySQL
 │       ├── controllers/            # Controller API & logika bisnis BMN
