@@ -120,35 +120,66 @@ export default function ManajemenUserPage() {
   };
 
   const handleSaveUser = async (values) => {
+    const cleanEmail = String(values.email || '').trim().toLowerCase();
+    const isDupLocal = users.some(
+      (u) => String(u.email || '').trim().toLowerCase() === cleanEmail && (!editingUser || u._id !== editingUser._id)
+    );
+    if (isDupLocal) {
+      form.setFields([{ name: 'email', errors: ['Email / username ini sudah terdaftar!'] }]);
+      Modal.warning({
+        title: 'Email / Username Duplikat',
+        content: `Email "${cleanEmail}" sudah terdaftar pada sistem. Gunakan email dinas lain atau edit akun yang sudah ada.`,
+        okText: 'Mengerti',
+        centered: true,
+      });
+      return;
+    }
+
     if (editingUser) {
-      try {
-        await request.update({ entity: 'users', id: editingUser._id, jsonData: values });
-      } catch {
-        // Update state UI
+      const res = await request.update({ entity: 'users', id: editingUser._id, jsonData: values });
+      if (!res?.success) {
+        form.setFields([{ name: 'email', errors: [res?.message || 'Gagal memperbarui pengguna'] }]);
+        Modal.error({
+          title: 'Gagal Memperbarui Pengguna',
+          content: res?.message || 'Terjadi duplikasi atau kegagalan validasi di database.',
+          okText: 'Tutup',
+          centered: true,
+        });
+        return;
       }
       setUsers((prev) =>
-        prev.map((u) => (u._id === editingUser._id ? { ...u, ...values } : u))
+        prev.map((u) => (u._id === editingUser._id ? { ...u, ...values, email: cleanEmail } : u))
       );
       message.success(`Data & role ${values.nama} berhasil diperbarui!`);
+      setModalOpen(false);
     } else {
-      const newUser = { _id: String(Date.now()), ...values };
-      try {
-        const res = await request.create({ entity: 'users', jsonData: values });
-        if (res?.success && res?.result?._id) newUser._id = res.result._id;
-      } catch {
-        // Simpan di state UI
+      const res = await request.create({ entity: 'users', jsonData: values });
+      if (!res?.success) {
+        form.setFields([{ name: 'email', errors: [res?.message || 'Email sudah terdaftar di database!'] }]);
+        Modal.error({
+          title: 'Gagal Menambahkan Pengguna',
+          content: res?.message || 'Email / Username sudah terdaftar di database.',
+          okText: 'Tutup',
+          centered: true,
+        });
+        return;
       }
-      setUsers((prev) => [newUser, ...prev]);
+      const created = res?.result || { _id: String(Date.now()), ...values, email: cleanEmail };
+      setUsers((prev) => [created, ...prev]);
       message.success(`Pengguna ${values.nama} berhasil ditambahkan!`);
+      setModalOpen(false);
     }
-    setModalOpen(false);
   };
 
   const handleDeleteUser = async (id) => {
-    try {
-      await request.delete({ entity: 'users', id });
-    } catch {
-      // Hapus di state UI
+    const res = await request.delete({ entity: 'users', id });
+    if (!res?.success) {
+      Modal.error({
+        title: 'Gagal Menghapus Pengguna',
+        content: res?.message || 'Terjadi kesalahan saat menghapus pengguna dari database.',
+        centered: true,
+      });
+      return;
     }
     setUsers((prev) => prev.filter((u) => u._id !== id));
     message.success('Pengguna berhasil dihapus.');

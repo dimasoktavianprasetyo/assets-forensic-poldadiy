@@ -51,18 +51,21 @@ export default function ErpCrmApp() {
       const params = new URLSearchParams(location.search);
       const currentKey = params.get('k');
 
-      if (location.pathname === '/' || location.pathname === '/logout') {
-        if (!currentKey || currentKey !== expected) {
-          params.set('k', expected);
-          setRouteBlocked(false);
-          navigate(`${location.pathname}?${params.toString()}`, { replace: true });
-        } else {
-          setRouteBlocked(false);
-        }
+      if (location.pathname === '/logout') {
+        setRouteBlocked(false);
         return;
       }
 
-      // Untuk semua sub-rute (mis. /sirkulasi): wajib punya ?k= yang cocok dengan hash sesi
+      // Pada rute root ('/'), otomatis sematkan ?k= jika belum ada parameter ?k= sama sekali (mis. baru selesai login).
+      // Namun jika ?k= SUDAH ada tetapi nilainya diubah/dimanipulasi (BB-06), wajib langsung blokir dengan halaman 403!
+      if (location.pathname === '/' && !currentKey) {
+        params.set('k', expected);
+        setRouteBlocked(false);
+        navigate(`${location.pathname}?${params.toString()}`, { replace: true });
+        return;
+      }
+
+      // Untuk semua sub-rute tanpa ?k= (BB-05) maupun manipulasi karakter ?k= di rute mana pun termasuk '/' (BB-06)
       if (!currentKey || currentKey !== expected) {
         setRouteBlocked(true);
       } else {
@@ -95,9 +98,18 @@ export default function ErpCrmApp() {
     try {
       if (sessionStorage.getItem('sim_aset_just_logged_in') === '1') {
         sessionStorage.removeItem('sim_aset_just_logged_in');
+        const hr = new Date().getHours();
+        const salam =
+          hr >= 4 && hr < 11
+            ? 'Selamat Pagi'
+            : hr >= 11 && hr < 15
+              ? 'Selamat Siang'
+              : hr >= 15 && hr < 18
+                ? 'Selamat Sore'
+                : 'Selamat Malam';
         Modal.success({
-          title: `Selamat Datang, ${currentAdmin?.name || 'Pengguna'}!`,
-          content: 'Anda berhasil masuk. Halo, selamat datang dan selamat bekerja kembali di SIM-ASET BID TIK POLDA DIY.',
+          title: `Halo, ${salam}, ${currentAdmin?.name || 'Pengguna'}!`,
+          content: 'Anda berhasil masuk. Selamat datang dan selamat bekerja kembali di SIM-ASET BID TIK POLDA DIY.',
           okText: 'Mulai Bekerja',
           centered: true,
         });

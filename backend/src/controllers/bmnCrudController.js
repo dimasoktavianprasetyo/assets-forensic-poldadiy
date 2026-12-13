@@ -103,11 +103,27 @@ function normalizeDateField(val) {
   return val;
 }
 
+function handleControllerError(res, err, fallbackMsg = 'Terjadi kesalahan pada server.') {
+  if (err?.code === 'ER_DUP_ENTRY') {
+    return res.status(409).json({
+      success: false,
+      result: null,
+      message: 'Data duplikat: nilai unik (seperti Email / Kode / Nomor Seri) sudah terdaftar di database.',
+    });
+  }
+  return res.status(500).json({
+    success: false,
+    result: null,
+    message: err?.message || fallbackMsg,
+  });
+}
+
 async function listEntity(req, res) {
-  const { entity } = req.params;
-  if (entity === 'users') return listUsers(req, res);
-  const cfg = ENTITY_CONFIG[entity];
-  if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
+  try {
+    const { entity } = req.params;
+    if (entity === 'users') return listUsers(req, res);
+    const cfg = ENTITY_CONFIG[entity];
+    if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
 
   const pool = await getPool();
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
@@ -199,38 +215,49 @@ async function listEntity(req, res) {
     pagination: { page, pages, count },
     message: count > 0 ? 'Data berhasil dimuat' : 'Belum ada data',
   });
+  } catch (err) {
+    return handleControllerError(res, err, 'Gagal memuat data.');
+  }
 }
 
 async function searchEntity(req, res) {
-  const { entity } = req.params;
-  const cfg = ENTITY_CONFIG[entity];
-  if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
-  const pool = await getPool();
-  const q = (req.query.q || '').trim();
-  const likes = cfg.searchFields.map((f) => `${f} LIKE ?`).join(' OR ');
-  const params = cfg.searchFields.map(() => `%${q}%`);
-  const [rows] = await pool.query(
-    `SELECT * FROM ${cfg.table} WHERE removed = 0 AND (${likes}) LIMIT 20`,
-    params
-  );
-  return res.status(200).json({
-    success: true,
-    result: rows.map((r) => mapRow(entity, r)),
-    message: 'Hasil pencarian ditemukan',
-  });
+  try {
+    const { entity } = req.params;
+    const cfg = ENTITY_CONFIG[entity];
+    if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
+    const pool = await getPool();
+    const q = (req.query.q || '').trim();
+    const likes = cfg.searchFields.map((f) => `${f} LIKE ?`).join(' OR ');
+    const params = cfg.searchFields.map(() => `%${q}%`);
+    const [rows] = await pool.query(
+      `SELECT * FROM ${cfg.table} WHERE removed = 0 AND (${likes}) LIMIT 20`,
+      params
+    );
+    return res.status(200).json({
+      success: true,
+      result: rows.map((r) => mapRow(entity, r)),
+      message: 'Hasil pencarian ditemukan',
+    });
+  } catch (err) {
+    return handleControllerError(res, err, 'Gagal mencari data.');
+  }
 }
 
 async function readEntity(req, res) {
-  const { entity, id } = req.params;
-  const cfg = ENTITY_CONFIG[entity];
-  if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
-  const pool = await getPool();
-  const [rows] = await pool.query(
-    `SELECT * FROM ${cfg.table} WHERE ${cfg.pk} = ? AND removed = 0 LIMIT 1`,
-    [id]
-  );
-  if (!rows.length) return res.status(404).json({ success: false, result: null, message: 'Data tidak ditemukan' });
-  return res.status(200).json({ success: true, result: mapRow(entity, rows[0]) });
+  try {
+    const { entity, id } = req.params;
+    const cfg = ENTITY_CONFIG[entity];
+    if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
+    const pool = await getPool();
+    const [rows] = await pool.query(
+      `SELECT * FROM ${cfg.table} WHERE ${cfg.pk} = ? AND removed = 0 LIMIT 1`,
+      [id]
+    );
+    if (!rows.length) return res.status(404).json({ success: false, result: null, message: 'Data tidak ditemukan' });
+    return res.status(200).json({ success: true, result: mapRow(entity, rows[0]) });
+  } catch (err) {
+    return handleControllerError(res, err, 'Gagal membaca detail data.');
+  }
 }
 
 async function syncAsetStatusOnSirkulasi(pool, kodeBmn, statusPinjam) {
@@ -268,14 +295,45 @@ async function generateNextDocNumber(pool, table, col, prefix) {
 }
 
 async function createEntity(req, res) {
-  const { entity } = req.params;
-  if (entity === 'users') return createUser(req, res);
-  const cfg = ENTITY_CONFIG[entity];
-  if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
+  try {
+    const { entity } = req.params;
+    if (entity === 'users') return createUser(req, res);
+    const cfg = ENTITY_CONFIG[entity];
+    if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
 
-  const pool = await getPool();
-  const body = { ...req.body };
-  const year = new Date().getFullYear();
+    const pool = await getPool();
+    const body = { ...req.body };
+    const year = new Date().getFullYear();
+
+    if (entity === 'aset') {
+      if (body.kode_bmn && body.nup !== undefined) {
+        const [dupNup] = await pool.query(
+          'SELECT id_aset FROM aset_tik WHERE kode_bmn = ? AND nup = ? AND removed = 0 LIMIT 1',
+          [String(body.kode_bmn).trim(), Number(body.nup)]
+        );
+        if (dupNup.length) {
+          return res.status(409).json({
+            success: false,
+            result: null,
+            message: `Aset dengan Kode BMN ${body.kode_bmn} dan NUP ${body.nup} sudah terdaftar!`,
+          });
+        }
+      }
+      const serial = String(body.no_seri || '').trim();
+      if (serial && serial !== '-') {
+        const [dupSeri] = await pool.query(
+          'SELECT kode_bmn, nup FROM aset_tik WHERE no_seri = ? AND removed = 0 LIMIT 1',
+          [serial]
+        );
+        if (dupSeri.length) {
+          return res.status(409).json({
+            success: false,
+            result: null,
+            message: `Nomor seri "${serial}" sudah terdaftar pada aset ${dupSeri[0].kode_bmn} (NUP ${dupSeri[0].nup})!`,
+          });
+        }
+      }
+    }
 
   if (entity === 'sirkulasi' || entity === 'pemeliharaan') {
     if (req.user?.id_user) body.id_petugas = req.user.id_user;
@@ -396,13 +454,17 @@ async function createEntity(req, res) {
 
   await logActivity(req.user?.id_user, `Tambah data ${entity} (#${ins.insertId})`, req);
   return res.status(200).json({ success: true, result: mapRow(entity, rows[0]), message: 'Data berhasil ditambahkan' });
+  } catch (err) {
+    return handleControllerError(res, err, 'Gagal menyimpan data baru.');
+  }
 }
 
 async function updateEntity(req, res) {
-  const { entity, id } = req.params;
-  if (entity === 'users') return updateUser(req, res);
-  const cfg = ENTITY_CONFIG[entity];
-  if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
+  try {
+    const { entity, id } = req.params;
+    if (entity === 'users') return updateUser(req, res);
+    const cfg = ENTITY_CONFIG[entity];
+    if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
 
   const pool = await getPool();
   const body = { ...req.body };
@@ -445,81 +507,164 @@ async function updateEntity(req, res) {
       : `Ubah data ${entity} (#${id})`;
   await logActivity(req.user?.id_user, logMsg, req);
   return res.status(200).json({ success: true, result: mapRow(entity, rows[0]), message: 'Data berhasil diperbarui' });
+  } catch (err) {
+    return handleControllerError(res, err, 'Gagal memperbarui data.');
+  }
 }
 
 async function deleteEntity(req, res) {
-  const { entity, id } = req.params;
-  if (entity === 'users') return deleteUser(req, res);
-  const cfg = ENTITY_CONFIG[entity];
-  if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
-  const pool = await getPool();
-  let deletedSirkulasi = null;
-  if (entity === 'sirkulasi') {
-    const [existing] = await pool.query(
-      'SELECT kode_bmn FROM sirkulasi_peminjaman WHERE id_pinjam = ? LIMIT 1',
-      [id]
-    );
-    deletedSirkulasi = existing[0] || null;
+  try {
+    const { entity, id } = req.params;
+    if (entity === 'users') return deleteUser(req, res);
+    const cfg = ENTITY_CONFIG[entity];
+    if (!cfg) return res.status(404).json({ success: false, message: 'Entitas tidak dikenal' });
+    const pool = await getPool();
+    let deletedSirkulasi = null;
+    if (entity === 'sirkulasi') {
+      const [existing] = await pool.query(
+        'SELECT kode_bmn FROM sirkulasi_peminjaman WHERE id_pinjam = ? LIMIT 1',
+        [id]
+      );
+      deletedSirkulasi = existing[0] || null;
+    }
+    await pool.query(`UPDATE ${cfg.table} SET removed = 1 WHERE ${cfg.pk} = ?`, [id]);
+    if (deletedSirkulasi?.kode_bmn) {
+      await syncAsetStatusOnSirkulasi(pool, deletedSirkulasi.kode_bmn, 'Selesai');
+    }
+    await logActivity(req.user?.id_user, `Hapus data ${entity} (#${id})`, req);
+    return res.status(200).json({ success: true, result: { _id: id }, message: 'Data berhasil dihapus' });
+  } catch (err) {
+    return handleControllerError(res, err, 'Gagal menghapus data.');
   }
-  await pool.query(`UPDATE ${cfg.table} SET removed = 1 WHERE ${cfg.pk} = ?`, [id]);
-  if (deletedSirkulasi?.kode_bmn) {
-    await syncAsetStatusOnSirkulasi(pool, deletedSirkulasi.kode_bmn, 'Selesai');
-  }
-  await logActivity(req.user?.id_user, `Hapus data ${entity} (#${id})`, req);
-  return res.status(200).json({ success: true, result: { _id: id }, message: 'Data berhasil dihapus' });
 }
 
 // CRUD Khusus Users + Roles
 async function listUsers(req, res) {
-  const pool = await getPool();
-  const [rows] = await pool.query(
-    `SELECT u.id_user AS _id, u.nama, u.email, r.kode_role AS role, r.nama_role, u.status, u.created_at
-     FROM users u JOIN roles r ON u.id_role = r.id_role WHERE u.removed = 0 ORDER BY u.id_user DESC`
-  );
-  return res.status(200).json({ success: true, result: rows });
+  try {
+    const pool = await getPool();
+    const [rows] = await pool.query(
+      `SELECT u.id_user AS _id, u.nama, u.email, r.kode_role AS role, r.nama_role, u.status, u.created_at
+       FROM users u JOIN roles r ON u.id_role = r.id_role WHERE u.removed = 0 ORDER BY u.id_user DESC`
+    );
+    return res.status(200).json({ success: true, result: rows });
+  } catch (err) {
+    return handleControllerError(res, err, 'Gagal memuat daftar pengguna.');
+  }
 }
 
 async function createUser(req, res) {
-  const { nama, email, password, role, status = 'Aktif' } = req.body;
-  const pool = await getPool();
-  const [rRows] = await pool.query('SELECT id_role FROM roles WHERE kode_role = ? LIMIT 1', [role || 'operator_teknisi']);
-  const idRole = rRows[0]?.id_role || 2;
-  const hash = bcrypt.hashSync(password || 'admin123', 10);
-  const [ins] = await pool.query(
-    'INSERT INTO users (id_role, nama, email, password_hash, status, enabled) VALUES (?, ?, ?, ?, ?, ?)',
-    [idRole, nama, email.trim().toLowerCase(), hash, status, status === 'Aktif' ? 1 : 0]
-  );
-  await logActivity(req.user?.id_user, `Tambah user baru: ${email} (${role})`, req);
-  return res.status(200).json({ success: true, result: { _id: ins.insertId, nama, email, role, status } });
+  try {
+    const { nama, email, password, role, status = 'Aktif' } = req.body || {};
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cleanNama = String(nama || '').trim();
+    if (!cleanNama || !cleanEmail) {
+      return res.status(400).json({
+        success: false,
+        result: null,
+        message: 'Nama lengkap dan email / username login wajib diisi.',
+      });
+    }
+
+    const pool = await getPool();
+    const [existing] = await pool.query(
+      'SELECT id_user, nama, removed FROM users WHERE email = ? LIMIT 1',
+      [cleanEmail]
+    );
+
+    const [rRows] = await pool.query('SELECT id_role FROM roles WHERE kode_role = ? LIMIT 1', [
+      role || 'operator_teknisi',
+    ]);
+    const idRole = rRows[0]?.id_role || 2;
+    const hash = bcrypt.hashSync(password || 'admin123', 10);
+    const isEnabled = status === 'Aktif' ? 1 : 0;
+
+    if (existing.length > 0) {
+      if (Number(existing[0].removed) === 0) {
+        return res.status(409).json({
+          success: false,
+          result: null,
+          message: `Email / Username "${cleanEmail}" sudah terdaftar pada akun aktif (${existing[0].nama})!`,
+        });
+      }
+      // Pulihkan akun yang sebelumnya pernah dihapus (soft-deleted) agar tidak memicu ER_DUP_ENTRY
+      await pool.query(
+        'UPDATE users SET id_role = ?, nama = ?, password_hash = ?, status = ?, enabled = ?, removed = 0 WHERE id_user = ?',
+        [idRole, cleanNama, hash, status, isEnabled, existing[0].id_user]
+      );
+      await logActivity(req.user?.id_user, `Aktifkan kembali user: ${cleanEmail} (${role})`, req);
+      return res.status(200).json({
+        success: true,
+        result: { _id: existing[0].id_user, nama: cleanNama, email: cleanEmail, role, status },
+        message: 'Pengguna berhasil ditambahkan',
+      });
+    }
+
+    const [ins] = await pool.query(
+      'INSERT INTO users (id_role, nama, email, password_hash, status, enabled) VALUES (?, ?, ?, ?, ?, ?)',
+      [idRole, cleanNama, cleanEmail, hash, status, isEnabled]
+    );
+    await logActivity(req.user?.id_user, `Tambah user baru: ${cleanEmail} (${role})`, req);
+    return res.status(200).json({
+      success: true,
+      result: { _id: ins.insertId, nama: cleanNama, email: cleanEmail, role, status },
+      message: 'Pengguna baru berhasil ditambahkan',
+    });
+  } catch (err) {
+    return handleControllerError(res, err, 'Gagal menambahkan pengguna.');
+  }
 }
 
 async function updateUser(req, res) {
-  const { id } = req.params;
-  const { nama, email, password, role, status } = req.body;
-  const pool = await getPool();
-  const [rRows] = await pool.query('SELECT id_role FROM roles WHERE kode_role = ? LIMIT 1', [role]);
-  const idRole = rRows[0]?.id_role;
-  const sets = [];
-  const vals = [];
-  if (nama) { sets.push('nama = ?'); vals.push(nama); }
-  if (email) { sets.push('email = ?'); vals.push(email.trim().toLowerCase()); }
-  if (idRole) { sets.push('id_role = ?'); vals.push(idRole); }
-  if (status) { sets.push('status = ?, enabled = ?'); vals.push(status, status === 'Aktif' ? 1 : 0); }
-  if (password && password.trim()) { sets.push('password_hash = ?'); vals.push(bcrypt.hashSync(password, 10)); }
-  if (sets.length) {
-    vals.push(id);
-    await pool.query(`UPDATE users SET ${sets.join(', ')} WHERE id_user = ?`, vals);
+  try {
+    const { id } = req.params;
+    const { nama, email, password, role, status } = req.body || {};
+    const pool = await getPool();
+
+    if (email) {
+      const cleanEmail = String(email).trim().toLowerCase();
+      const [dup] = await pool.query(
+        'SELECT id_user, nama FROM users WHERE email = ? AND id_user <> ? LIMIT 1',
+        [cleanEmail, id]
+      );
+      if (dup.length > 0) {
+        return res.status(409).json({
+          success: false,
+          result: null,
+          message: `Email / Username "${cleanEmail}" sudah digunakan oleh akun lain!`,
+        });
+      }
+    }
+
+    const [rRows] = await pool.query('SELECT id_role FROM roles WHERE kode_role = ? LIMIT 1', [role]);
+    const idRole = rRows[0]?.id_role;
+    const sets = [];
+    const vals = [];
+    if (nama) { sets.push('nama = ?'); vals.push(nama.trim()); }
+    if (email) { sets.push('email = ?'); vals.push(email.trim().toLowerCase()); }
+    if (idRole) { sets.push('id_role = ?'); vals.push(idRole); }
+    if (status) { sets.push('status = ?, enabled = ?'); vals.push(status, status === 'Aktif' ? 1 : 0); }
+    if (password && password.trim()) { sets.push('password_hash = ?'); vals.push(bcrypt.hashSync(password, 10)); }
+    if (sets.length) {
+      vals.push(id);
+      await pool.query(`UPDATE users SET ${sets.join(', ')} WHERE id_user = ?`, vals);
+    }
+    await logActivity(req.user?.id_user, `Ubah data/role user #${id}`, req);
+    return res.status(200).json({ success: true, result: { _id: id, nama, email, role, status }, message: 'Data pengguna berhasil diperbarui' });
+  } catch (err) {
+    return handleControllerError(res, err, 'Gagal memperbarui data pengguna.');
   }
-  await logActivity(req.user?.id_user, `Ubah data/role user #${id}`, req);
-  return res.status(200).json({ success: true, result: { _id: id, nama, email, role, status } });
 }
 
 async function deleteUser(req, res) {
-  const { id } = req.params;
-  const pool = await getPool();
-  await pool.query('UPDATE users SET removed = 1, enabled = 0 WHERE id_user = ?', [id]);
-  await logActivity(req.user?.id_user, `Hapus user #${id}`, req);
-  return res.status(200).json({ success: true, result: { _id: id } });
+  try {
+    const { id } = req.params;
+    const pool = await getPool();
+    await pool.query('UPDATE users SET removed = 1, enabled = 0 WHERE id_user = ?', [id]);
+    await logActivity(req.user?.id_user, `Hapus user #${id}`, req);
+    return res.status(200).json({ success: true, result: { _id: id }, message: 'Pengguna berhasil dihapus' });
+  } catch (err) {
+    return handleControllerError(res, err, 'Gagal menghapus pengguna.');
+  }
 }
 
 module.exports = {

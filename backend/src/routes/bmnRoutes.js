@@ -1,4 +1,5 @@
 const express = require('express');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { getPool } = require('../config/db');
@@ -1010,17 +1011,18 @@ router.patch('/roles/:id', requireAuth, requireRole(['admin_subbagrenmin']), asy
       matrix[role.kode_role] = { ...(matrix[role.kode_role] || {}), ...permissions };
       const jsonVal = JSON.stringify(matrix);
       const [existing] = await pool.query(
-        "SELECT id_setting FROM settings WHERE settingKey = 'rbac_permissions' LIMIT 1"
+        "SELECT _id FROM settings WHERE settingKey = 'rbac_permissions' LIMIT 1"
       );
       if (existing.length) {
         await pool.query(
-          "UPDATE settings SET settingValue = ?, valueType = 'object', removed = 0 WHERE id_setting = ?",
-          [jsonVal, existing[0].id_setting]
+          "UPDATE settings SET settingValue = ?, valueType = 'object', removed = 0 WHERE _id = ?",
+          [jsonVal, existing[0]._id]
         );
       } else {
+        const newId = crypto.randomUUID ? crypto.randomUUID() : crypto.randomBytes(16).toString('hex');
         await pool.query(
-          "INSERT INTO settings (settingCategory, settingKey, settingValue, valueType, removed) VALUES ('rbac_settings', 'rbac_permissions', ?, 'object', 0)",
-          [jsonVal]
+          "INSERT INTO settings (_id, settingCategory, settingKey, settingValue, valueType, removed) VALUES (?, 'rbac_settings', 'rbac_permissions', ?, 'object', 0)",
+          [newId, jsonVal]
         );
       }
     }
