@@ -10,6 +10,7 @@ import {
   ReloadOutlined,
   PlaySquareOutlined,
   BookOutlined,
+  RightOutlined,
 } from '@ant-design/icons';
 
 const SCENES = [
@@ -197,6 +198,7 @@ function playSoftChime() {
 }
 
 export default function KMeansExplainerPlayer() {
+  const [expanded, setExpanded] = useState(false);
   const [sceneIdx, setSceneIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [voiceOn, setVoiceOn] = useState(true);
@@ -204,6 +206,15 @@ export default function KMeansExplainerPlayer() {
   const timerRef = useRef(null);
   const audioRef = useRef(null);
   const scene = SCENES[sceneIdx];
+
+  const handleToggleExpand = () => {
+    setExpanded((prev) => {
+      if (prev && playing) {
+        setPlaying(false);
+      }
+      return !prev;
+    });
+  };
 
   const stopAudioAndSpeech = () => {
     try {
@@ -308,36 +319,63 @@ export default function KMeansExplainerPlayer() {
   return (
     <Card
       title={
-        <Space>
+        <div
+          onClick={handleToggleExpand}
+          style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', userSelect: 'none', width: '100%' }}
+        >
+          <RightOutlined
+            style={{
+              fontSize: 12,
+              color: '#0f766e',
+              transform: expanded ? 'rotate(90deg)' : 'rotate(0deg)',
+              transition: 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          />
           <PlaySquareOutlined style={{ color: '#0f766e' }} />
           <span>Edukasi Interaktif: Alur Lengkap Perhitungan K-Means &amp; Penjelasan Istilah</span>
-        </Space>
+        </div>
       }
       extra={
-        <Space size={12} wrap>
-          <Space size={6}>
-            <span style={{ fontSize: 12.5, color: '#334155', fontWeight: 600 }}>Kecepatan:</span>
-            <Select
-              size="small"
-              value={speed}
-              onChange={setSpeed}
-              style={{ width: 78 }}
-              options={[
-                { value: 1.15, label: '1.15x' },
-                { value: 1.25, label: '1.25x' },
-              ]}
-            />
+        expanded ? (
+          <Space size={12} wrap onClick={(e) => e.stopPropagation()}>
+            <Space size={6}>
+              <span style={{ fontSize: 12.5, color: '#334155', fontWeight: 600 }}>Kecepatan:</span>
+              <Select
+                size="small"
+                value={speed}
+                onChange={setSpeed}
+                style={{ width: 78 }}
+                options={[
+                  { value: 1.15, label: '1.15x' },
+                  { value: 1.25, label: '1.25x' },
+                ]}
+              />
+            </Space>
+            <Space size={6}>
+              <SoundOutlined style={{ color: voiceOn ? '#0f766e' : '#64748b' }} />
+              <span style={{ fontSize: 12.5, color: '#334155', fontWeight: 600 }}>Suara Narasi</span>
+              <Switch size="small" checked={voiceOn} onChange={setVoiceOn} />
+            </Space>
+            <Button type="link" size="small" onClick={handleToggleExpand} style={{ color: '#64748b', padding: 0, fontWeight: 600 }}>
+              Tutup
+            </Button>
           </Space>
-          <Space size={6}>
-            <SoundOutlined style={{ color: voiceOn ? '#0f766e' : '#64748b' }} />
-            <span style={{ fontSize: 12.5, color: '#334155', fontWeight: 600 }}>Suara Narasi</span>
-            <Switch size="small" checked={voiceOn} onChange={setVoiceOn} />
-          </Space>
-        </Space>
+        ) : (
+          <Button type="link" size="small" onClick={handleToggleExpand} style={{ color: '#0f766e', padding: 0, fontWeight: 600 }}>
+            Buka Materi
+          </Button>
+        )
       }
       bordered={false}
       className="whiteBox shadow"
       style={{ marginBottom: 16 }}
+      styles={{
+        header: {
+          borderBottom: expanded ? '1px solid #f0f0f0' : 'none',
+          transition: 'border-color 0.3s ease',
+        },
+        body: { padding: 0 },
+      }}
     >
       <style>{`
         @keyframes eduFadeUp {
@@ -354,9 +392,36 @@ export default function KMeansExplainerPlayer() {
         .edu-anim { animation: eduFadeUp 0.5s ease-out both; }
         .edu-pulse { transform-box: fill-box; transform-origin: center; animation: eduPulse 2.1s ease-in-out infinite; }
         .edu-flow { stroke-dasharray: 7 6; animation: eduDash 1.1s linear infinite; }
+        .edu-accordion {
+          display: grid;
+          grid-template-rows: 0fr;
+          opacity: 0;
+          transition:
+            grid-template-rows 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.34s ease;
+        }
+        .edu-accordion.is-open {
+          grid-template-rows: 1fr;
+          opacity: 1;
+        }
+        .edu-accordion-inner {
+          overflow: hidden;
+          min-height: 0;
+        }
+        .edu-accordion-content {
+          padding: 20px 24px 22px;
+          transform: translateY(-10px);
+          transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .edu-accordion.is-open .edu-accordion-content {
+          transform: translateY(0);
+        }
       `}</style>
 
-      {/* Main Stage */}
+      <div className={`edu-accordion ${expanded ? 'is-open' : ''}`}>
+        <div className="edu-accordion-inner">
+          <div className="edu-accordion-content">
+            {/* Main Stage */}
       <div
         style={{
           background: '#f1f5f9',
@@ -1115,6 +1180,9 @@ export default function KMeansExplainerPlayer() {
         size="small"
         style={{ marginTop: 8 }}
       />
+          </div>
+        </div>
+      </div>
     </Card>
   );
 }
